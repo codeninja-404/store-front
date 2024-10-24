@@ -1,0 +1,53 @@
+.react-calendar {
+  border: none;
+}
+button.react-calendar__navigation__arrow.react-calendar__navigation__prev2-button {
+  display: none;
+}
+button.react-calendar__navigation__arrow.react-calendar__navigation__next2-button {
+  display: none;
+}
+span.react-calendar__navigation__label__labelText.react-calendar__navigation__label__labelText--from {
+  color: #191b1c;
+  font-size: 14px;
+  background-color: transparent;
+}
+span.react-calendar__navigation__label__labelText.react-calendar__navigation__label__labelText--from:hover {
+  background-color: transparent;
+}
+.react-calendar__navigation button:enabled:hover,
+.react-calendar__navigation button:enabled:focus {
+  background-color: transparent;
+}
+.react-calendar__navigation button:enabled:hover,
+.react-calendar__navigation button:enabled:focus {
+  background-color: #f0f6ff;
+}
+button.react-calendar__navigation__label {
+  border-radius: 8px;
+  background-color: white !important;
+}
+
+button.react-calendar__navigation__arrow.react-calendar__navigation__prev-button,
+button.react-calendar__navigation__arrow.react-calendar__navigation__next-button {
+  border-radius: 50%;
+  font-size: 30px;
+  background: #f0f6ff;
+  color: #005ce8;
+  transition: all 0.3s ease;
+}
+button.react-calendar__navigation__arrow.react-calendar__navigation__prev-button:hover,
+button.react-calendar__navigation__arrow.react-calendar__navigation__next-button:hover {
+  background: #005ce8;
+  color: #ffffff;
+}
+
+.react-calendar__month-view__weekdays {
+  color: #b4bbc5;
+}
+abbr:where([title]) {
+  text-decoration: none;
+}
+button.react-calendar__tile.react-calendar__tile--now.react-calendar__tile--active.react-calendar__tile--range.react-calendar__tile--rangeStart.react-calendar__tile--rangeEnd.react-calendar__tile--rangeBothEnds.react-calendar__month-view__days__day.react-calendar__month-view__days__day--weekend {
+  border-radius: 8px;
+}

@@ -1,0 +1,56 @@
+.year {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  /* background-color: white; */
+  font-size: 14px;
+}
+
+.month {
+  margin: 5px 5px 15px 5px;
+}
+
+.month-name {
+  color: #191b1c;
+  font-weight: 600;
+  text-align: center;
+  text-transform: capitalize;
+  margin-bottom: 1rem;
+}
+
+.day {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  text-align: center;
+  line-height: 36px;
+  color: #b4bbc5;
+}
+
+.date {
+  width: 36px;
+  height: 36px;
+  background: white;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+.in-month {
+  color: #626c70;
+  /* padding: 1rem; */
+}
+.date.in-month:hover {
+  cursor: pointer;
+  background: #005ce8;
+  color: white;
+}
+
+.today {
+  background: #005ce8;
+  color: white;
+}
+
+.date.prev-month,
+.date.next-month {
+  color: #b0b7ba;
+}

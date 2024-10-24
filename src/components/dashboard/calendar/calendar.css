@@ -1,0 +1,41 @@
+.rbc-calendar {
+  height: 462px !important;
+}
+
+.rbc-toolbar {
+  margin-bottom: 25px !important;
+  justify-content: space-between !important;
+  flex-direction: row !important;
+}
+.rbc-btn-group button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.rbc-row.rbc-month-header {
+  background: #e2e2e2 !important;
+  border: none !important;
+  padding: 10px 0 !important;
+  text-transform: uppercase !important;
+  color: #959fa3 !important;
+}
+.rbc-header {
+  border: none !important;
+}
+.rbc-month-view,
+.rbc-month-row {
+  border: 1px solid #e2e2e2 !important;
+}
+
+/* .rbc-row-bg {
+  display: none !important;
+} */
+.rbc-row-content {
+  border-top: 1px solid #e2e2e2 !important;
+  padding: 8px 0 !important;
+}
+.rbc-row.rbc-time-header-cell {
+  min-height: 60px;
+}
