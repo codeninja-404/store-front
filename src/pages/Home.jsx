@@ -34,7 +34,7 @@ function Home() {
         isLoading={isServicesDataLoading}
       />
       <CommonChooseUs
-        title="Choose Us for Exceptional Storage Solutions"
+        title="Enabled by Technology, Driven by a Passion For Service"
         description={lastServicesData?.exceptional_description}
         data={serviceTypesData}
         isLoading={isServiceTypesDataLoading}

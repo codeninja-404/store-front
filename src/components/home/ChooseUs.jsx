@@ -11,7 +11,7 @@ function ChooseUs() {
         {/* top */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
           <h1 className=" text-2xl md:text-3xl lg:text-4xl font-bold text-secondary-foreground mb-4">
-            Choose Us for Exceptional Storage Solutions
+            Enabled by Technology, Driven by a Passion For Service
           </h1>
           <p>{lastServicesData?.exceptional_description}</p>
         </div>
