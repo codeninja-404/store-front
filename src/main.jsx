@@ -8,16 +8,19 @@ import ApiProvider from "./context/ApiProvider";
 import "./index.css";
 import { router } from "./router/router";
 import { persistor, store } from "./services/store";
+import AppInitializer from "./layout/AppInitializer";
 
 createRoot(document.getElementById("root")).render(
   <HelmetProvider>
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
         <ApiProvider>
-          <RouterProvider router={router} />
+          <AppInitializer>
+            <RouterProvider router={router} />
+          </AppInitializer>
         </ApiProvider>
         <Toaster />
       </PersistGate>
     </Provider>
-  </HelmetProvider>,
+  </HelmetProvider>
 );

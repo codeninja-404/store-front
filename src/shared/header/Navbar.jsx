@@ -5,12 +5,14 @@ import { MenuIcon, X } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Logo from "./Logo";
 import Menu from "./Menu";
 
 function Navbar() {
   // active menu
+  // Redirect to the landing page
+  const navigate = useNavigate(); // Use react-router's useNavigate hook
   const [activeMenu, setActiveMenu] = useState(false);
   const [adminLogout] = useAdminLogoutMutation();
   const dispatch = useDispatch();
@@ -31,6 +33,23 @@ function Navbar() {
       console.error(error);
       toast.error("Logout Failed");
     }
+  };
+  const handleSystemLogout = async () => {
+    console.log("hello system");
+
+    // Helper function to remove a cookie by setting its expiration to the past
+    const removeCookie = (name) => {
+      document.cookie =
+        name + "=; Expires=Thu, 01 Jan 1970 00:00:01 GMT; Path=/;";
+    };
+
+    // Remove the 'systemuserpass' cookie
+    removeCookie("systemuserpass");
+
+    // Show success toast notification
+    toast.success("System logout successful!");
+
+    navigate("/landing"); // Change to your landing page route
   };
 
   return (
@@ -53,7 +72,6 @@ function Navbar() {
               5
             </span> */}
           </Link>
-
           {/* login btn */}
           {/* <Button asChild>
             <Link to="/login">Login</Link>
@@ -67,6 +85,9 @@ function Navbar() {
               <Link to="/login">Login</Link>
             </Button>
           )}
+          <Button asChild>
+            <Link onClick={() => handleSystemLogout()}>System Logout</Link>
+          </Button>
 
           {/* hamburger btn */}
           <button

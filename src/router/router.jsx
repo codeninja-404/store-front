@@ -19,6 +19,7 @@ import HelpCenter from "@/pages/HelpCenter";
 import HelpCenterSingle from "@/pages/HelpCenterSingle";
 import HelpSmartCenter from "@/pages/HelpSmartCenter";
 import Home from "@/pages/Home";
+import LandingPage from "@/pages/LandingPage";
 import Location from "@/pages/Location";
 import Login from "@/pages/Login";
 // import PrivacyPolicy from "@/pages/PrivacyPolicy";
@@ -26,10 +27,11 @@ import Service from "@/pages/Service";
 import SignUp from "@/pages/SignUp";
 import StorageCollection from "@/pages/StorageCollection";
 import { createBrowserRouter } from "react-router-dom";
+import ProtectedRootRouter from "../layout/ProtectedRootRouter";
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <RootLayout />,
+    element: <ProtectedRootRouter />,
     errorElement: <Error />,
     children: [
       { index: true, element: <Home /> },
@@ -66,6 +68,10 @@ export const router = createBrowserRouter([
   {
     path: "/login",
     element: <Login />,
+  },
+  {
+    path: "/landing",
+    element: <LandingPage />,
   },
   {
     path: "/signup",
