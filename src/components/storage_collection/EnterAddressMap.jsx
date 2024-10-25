@@ -10,8 +10,8 @@ const containerStyle = {
 };
 
 function EnterAddressMap({
-  getLat = 37.437041393899676,
-  getLng = -4.191635586788259,
+  getLat = 25.7617,
+  getLng = -80.1918,
   mapId = "google_map_id",
 }) {
   const center = {
