@@ -19,14 +19,18 @@ function Footer() {
       {/* footer top */}
       <div className="container grid grid-cols-2 lg:grid-cols-9 gap-8 py-[40px] md:py-[80px] lg:py-[120px]">
         {/* footer web info */}
-        <div className="col-span-2 md:col-span-1 lg:col-span-3">
+        <div className="col-span-2 md:col-span-1 lg:col-span-3 ">
           {/* logo */}
-          <Logo />
-          <p className="mt-3 lg:pr-10 my-4 lg:mb-10">
+          <div className="pb-5">
+            <Logo />
+          </div>
+          {/* <p className="mt-3 lg:pr-10 my-4 lg:mb-10">
             {getCopyrightData?.description}
-          </p>
+          </p> */}
           {/* social */}
-          <Social />
+          <div className=" ml-3">
+            <Social />
+          </div>
         </div>
 
         {/* about */}
