@@ -13,7 +13,7 @@ function HeroStorage() {
             alt="storageFacilities"
             className="md:max-w-[60px] lg:max-w-[70px]"
           />
-          <h3 className="font-bold text-2xl ">Physical Storage Facilities</h3>
+          <h3 className="font-bold text-2xl ">On-Demand Storage</h3>
         </div>
         <div className="bg-[#144694] p-10 flex flex-col md:flex-row items-center gap-4 my-transition hover:bg-[#144694]/80 hover:cursor-pointer text-center md:text-left">
           <img
@@ -21,7 +21,7 @@ function HeroStorage() {
             alt="storageSolutions"
             className="md:max-w-[60px] lg:max-w-[70px]"
           />
-          <h3 className="font-bold text-2xl ">Specialized Storage Solutions</h3>
+          <h3 className="font-bold text-2xl ">Sell Your Unwanted Items</h3>
         </div>
         <div
           style={{
@@ -37,7 +37,7 @@ function HeroStorage() {
             alt="customizationScalability"
             className="md:max-w-[60px] lg:max-w-[70px]"
           />
-          <h3 className="font-bold text-2xl ">Customization and Scalability</h3>
+          <h3 className="font-bold text-2xl ">Customizable Solutions</h3>
         </div>
       </div>
     </section>

@@ -5,20 +5,19 @@ const storageDeliveryData = [
   {
     id: 1,
     img: stock,
-    title:
-      "We’ll safely and securely store your items in a temperature-controlled facility.",
+    title: "Safe and secure storage facility with 24/7 monitoring. ",
   },
   {
     id: 2,
     img: truck,
     title:
-      "We’ll safely and securely store your items in a temperature-controlled facility.",
+      "Convenient and affordable pickup and delivery for a seamless process end-to-end.",
   },
   {
     id: 3,
     img: appDevelopment,
     title:
-      "We’ll safely and securely store your items in a temperature-controlled facility.",
+      "Optional digital inventory to keep track or your most treasured items.",
   },
 ];
 

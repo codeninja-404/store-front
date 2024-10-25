@@ -9,10 +9,7 @@ const containerStyle = {
   height: "500px",
 };
 
-function GetInTouchMap({
-  getLat = 37.437041393899676,
-  getLng = -4.191635586788259,
-}) {
+function GetInTouchMap({ getLat = 25.7617, getLng = -80.1918 }) {
   const center = {
     lat: getLat,
     lng: getLng,

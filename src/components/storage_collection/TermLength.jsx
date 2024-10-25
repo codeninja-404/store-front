@@ -42,7 +42,7 @@ function TermLength({ onComplete, initialData }) {
         ) : (
           // Term length options
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 mt-8 md:mt-10 lg:mt-14">
-            {getStoragesLengthData?.map((termLength) => (
+            {getStoragesLengthData?.map((termLength, idx) => (
               <div
                 key={termLength.id}
                 className={`flex flex-col justify-center text-center items-center gap-4 p-[70px] rounded-md bg-white shadow-custom relative my-transition group hover:text-white hover:bg-primary ${
@@ -75,13 +75,15 @@ function TermLength({ onComplete, initialData }) {
                   <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold mb-6 md:mb-8">
                     {termLength?.title}
                   </h2>
-                  <h5
-                    className={`text-lg font-medium text-muted-foreground my-transition group-hover:text-white ${
-                      selectedTerm?.id === termLength.id ? "!text-white" : ""
-                    }`}
-                  >
-                    {termLength?.short_title}
-                  </h5>
+                  {idx === 0 && (
+                    <h5
+                      className={`text-lg font-medium text-muted-foreground my-transition group-hover:text-white ${
+                        selectedTerm?.id === termLength.id ? "!text-white" : ""
+                      }`}
+                    >
+                      {termLength?.short_title}
+                    </h5>
+                  )}
                 </div>
               </div>
             ))}

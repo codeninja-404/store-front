@@ -52,7 +52,7 @@ function StorageSize({ onComplete, initialData }) {
                       onClick={() => handleSelection(storageLength)}
                     >
                       <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold">
-                        {storageLength.width}’ x {storageLength.height}’
+                        {storageLength.height}’ x {storageLength.width}’
                       </h2>
                       <div className="space-y-3 md:space-y-4 lg:space-y-5">
                         <p

@@ -57,10 +57,9 @@ function Hero() {
             {/* Take control of your space with our smart storage solutions. Easily
             organize and declutter your belongings, and access them anytime,
             anywhere with seamless convenience. */}
-            Sell Simplify with “Take Control of your space with a smarter
-            solution—store your stuff, sell what you don’t need, and simplify
-            your life. Turn excess into cash or keep it safe; we give you the
-            options to make it happen on your terms.
+            Store your stuff, sell what you don’t need, and simplify your life.
+            Turn excess into cash or keep it safe; we give you the options to
+            make it happen on your terms.
           </p>
 
           {/* get pricing form */}
