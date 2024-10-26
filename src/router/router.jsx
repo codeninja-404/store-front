@@ -22,7 +22,7 @@ import Home from "@/pages/Home";
 import LandingPage from "@/pages/LandingPage";
 import Location from "@/pages/Location";
 import Login from "@/pages/Login";
-import PrivacyPolicy from "@/pages/PrivacyPolicy";
+// import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import Service from "@/pages/Service";
 import SignUp from "@/pages/SignUp";
 import StorageCollection from "@/pages/StorageCollection";
@@ -64,7 +64,7 @@ export const router = createBrowserRouter([
   { path: "/storage-collection", element: <StorageCollection /> },
   { path: "/company", element: <Company /> },
   { path: "/careers", element: <Careers /> },
-  { path: "/privacy-policy", element: <PrivacyPolicy /> },
+  // { path: "/privacy-policy", element: <PrivacyPolicy /> },
   {
     path: "/login",
     element: <Login />,
