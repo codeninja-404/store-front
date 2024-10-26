@@ -14,9 +14,15 @@ const ProtectedRootRouter = () => {
   const systemLoginPass = getCookie("systemLoginPass"); // Retrieve from cookies
   const systemuserpass = getCookie("systemuserpass");
 
-  // Check if systemuserpass matches the systemLoginPass
+  // First, check if systemuserpass exists
+  if (!systemuserpass) {
+    // If systemuserpass doesn't exist, navigate to the landing page
+    return <Navigate to="/landing" />;
+  }
+
+  // If systemuserpass exists, check if it matches systemLoginPass
   if (systemuserpass !== systemLoginPass) {
-    // If they don't match, navigate to the login page
+    // If they don't match, navigate to the landing page
     return <Navigate to="/landing" />;
   }
 
