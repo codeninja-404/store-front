@@ -25,7 +25,7 @@ function SignUp() {
     try {
       const newUserCreate = await createUserAccount(data).unwrap();
       if (newUserCreate.token) {
-        toast.success("Account created successfully!");
+        toast.success("Temporary password sent to your email.");
         navigate("/login");
       } else {
         toast.error(
