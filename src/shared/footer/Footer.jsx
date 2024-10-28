@@ -75,7 +75,7 @@ function Footer() {
               </NavLink>
             </li>
 
-            <li>
+            {/* <li>
               <NavLink
                 to="/blog"
                 className={({ isActive }) =>
@@ -84,7 +84,7 @@ function Footer() {
               >
                 Blog
               </NavLink>
-            </li>
+            </li> */}
           </ul>
         </div>
 

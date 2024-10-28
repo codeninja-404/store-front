@@ -61,12 +61,12 @@ function Clients() {
     >
       {/* clients says reviews data */}
       <div className="container">
-        <h5 className="md:text-lg font-semibold text-muted-foreground text-center max-w-2xl mx-auto mb-4">
+        {/* <h5 className="md:text-lg font-semibold text-muted-foreground text-center max-w-2xl mx-auto mb-4">
           2,157 people have said how good Rareblocks
         </h5>
         <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-secondary-foreground text-center max-w-2xl mx-auto">
           Our happy clients say about us
-        </h1>
+        </h1> */}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-[35px] md:mt-[45px] lg:mt-[70px]">
           {isFetching

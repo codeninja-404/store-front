@@ -50,7 +50,7 @@ function AboutUs() {
         </CommonChooseUs>
       </div>
       <AboutUsC />
-      <StorageServiceCounter />
+      {/* <StorageServiceCounter /> */}
       <FAQs />
     </>
   );
