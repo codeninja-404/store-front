@@ -16,7 +16,7 @@ function Careers() {
       <CareersHero />
       <StorageRoomSlider />
       <PeopleSuperPower />
-      <CoreValues />
+      {/* <CoreValues /> */}
       <Footer />
     </>
   );
