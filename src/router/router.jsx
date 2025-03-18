@@ -28,6 +28,7 @@ import SignUp from "@/pages/SignUp";
 import StorageCollection from "@/pages/StorageCollection";
 import { createBrowserRouter } from "react-router-dom";
 import ProtectedRootRouter from "../layout/ProtectedRootRouter";
+import ItemsPage from "@/pages/dashboard/ItemsPage";
 export const router = createBrowserRouter([
   {
     path: "/",
@@ -53,6 +54,7 @@ export const router = createBrowserRouter([
       { path: "dashboard", element: <DashboardPage /> },
       { path: "tickets", element: <TicketsPage /> },
       { path: "my-booking", element: <MyBookingsPage /> },
+      { path: "my-items", element: <ItemsPage /> },
       { path: "my-reviews", element: <MyReviewsPage /> },
       { path: "invoices", element: <UserInvoice /> },
       { path: "profile", element: <Profile /> },

@@ -90,6 +90,11 @@ const DashboardLayout = () => {
       link: "/dashboard/dashboard",
     },
     {
+      label: "My Items",
+      icon: Book,
+      link: "/dashboard/my-items",
+    },
+    {
       label: "My Bookings",
       icon: Book,
       link: "/dashboard/my-booking",
