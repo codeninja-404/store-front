@@ -1,29 +1,28 @@
 import dataCenter from "@/assets/icons/data-center.png";
 import revenue from "@/assets/icons/revenue.png";
 import shipment from "@/assets/icons/shipment.png";
-
+import { Server, Truck, Headset } from "lucide-react";
 const oneStopshopData = [
   {
     id: 1,
-    icon: dataCenter,
+    icon: <Server size={50} className="text-blue-600" />, // Blue storage icon
     title: "Smart Storage",
     description:
-      "Answer a few questions and we’ll get you a customized quote in under 2 minutes. Answer a few questions and we’ll get you ",
+      "Keep your belongings safe with our advanced and secure storage solutions.",
   },
   {
     id: 2,
-    icon: shipment,
+    icon: <Truck size={50} className="text-blue-600" />, // Blue shipment icon
     title: "Convenient Access",
     description:
-      "Answer a few questions and we’ll get you a customized quote in under 2 minutes. Answer a few questions and we’ll get you ",
+      "Easily retrieve your stored items whenever you need them, hassle-free.",
   },
-
   {
     id: 3,
-    icon: revenue,
+    icon: <Headset size={50} className="text-blue-600" />, // Blue customer service icon
     title: "Exceptional Customer Service",
     description:
-      "Answer a few questions and we’ll get you a customized quote in under 2 minutes. Answer a few questions and we’ll get you ",
+      "Experience top-tier support from our dedicated team, ready to assist you.",
   },
 ];
 
@@ -55,12 +54,11 @@ function OneStopShop() {
                 key={oneStopShop.id}
                 className="flex flex-col items-center text-center rounded-md shadow-custom p-6 lg:p-8 cursor-pointer"
               >
-                <img src={oneStopShop.icon} alt={oneStopShop.title} />
-
+                {/* <img src={oneStopShop.icon} alt={oneStopShop.title} /> */}
+                {oneStopShop.icon}
                 <h3 className="font-semibold text-xl lg:text-[22px] mt-5 mb-3">
                   {oneStopShop.title}
                 </h3>
-                <p className="text-sm ">{oneStopShop.description}</p>
               </div>
             );
           })}

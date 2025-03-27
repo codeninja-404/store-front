@@ -276,15 +276,12 @@ function Cart() {
                 </del>
               </h5>
             </div>
-            <div className="flex justify-between items-center gap-4">
+            {/* <div className="flex justify-between items-center gap-4">
               <div className="flex items-center gap-3">
                 <img src={delivery} alt="" />
                 <div className="space-y-1">
                   <h5 className="font-semibold text-lg">Warehouse Fee</h5>
-                  {/* <button className="text-sm font-medium text-primary flex items-center gap-1">
-                    Show More
-                    <ChevronDown size={16} />
-                  </button> */}
+                
                 </div>
               </div>
               <h5 className="font-semibold text-lg">
@@ -295,13 +292,13 @@ function Cart() {
                   %)
                 </del>
               </h5>
-            </div>
+            </div> */}
 
             <div className="flex justify-between items-center gap-4">
               <div className="flex items-center gap-3">
                 <img src={movePackRate} alt="" />
                 <div className="space-y-1">
-                  <h5 className="font-semibold text-lg">Pickup charge</h5>
+                  <h5 className="font-semibold text-lg">Pickup Charge</h5>
                   {/* <p className="text-sm">Total calculated at appointment end</p> */}
                 </div>
               </div>

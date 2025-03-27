@@ -1,5 +1,6 @@
 import careersBg from "@/assets/careers-bg.png";
 import { Button } from "../ui/button";
+import { Link } from "react-router-dom";
 
 function CareersHero() {
   return (
@@ -23,9 +24,12 @@ function CareersHero() {
           passionate about customer service, logistics, or technology, there's a
           place for you here to make a real impact.
         </p>
-        <Button className="mt-4 md:mt-6 lg:mt-10 mx-auto">
-          Current Job Opening
-        </Button>
+        <Link to="/contact-us">
+          {" "}
+          <Button className="mt-4 md:mt-6 lg:mt-10 mx-auto">
+            Current Job Opening
+          </Button>
+        </Link>
       </div>
     </section>
   );

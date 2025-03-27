@@ -9,6 +9,15 @@ function AboutUsC() {
   // get about us data
   const { getAboutUsData, isAboutUsDataLoading, getContactInformationData } =
     useContext(GetApiProvider);
+  const formatPhoneNumber = (phoneNumber) => {
+    if (!phoneNumber) return "";
+
+    // Remove non-numeric characters
+    const cleaned = phoneNumber.replace(/\D/g, "");
+
+    // Format as (XXX) XXX-XXXX
+    return cleaned.replace(/(\d{3})(\d{3})(\d{4})/, "($1) $2-$3");
+  };
 
   return (
     <section className="py-[40px] md:py-[60px] lg:py-[80px]">
@@ -98,7 +107,11 @@ function AboutUsC() {
                 {isAboutUsDataLoading ? (
                   <Skeleton className="h-6 w-28" />
                 ) : (
-                  <span>{getContactInformationData?.phone_no_first}</span>
+                  <span>
+                    {formatPhoneNumber(
+                      getContactInformationData?.phone_no_first
+                    )}
+                  </span>
                 )}
               </div>
             </div>

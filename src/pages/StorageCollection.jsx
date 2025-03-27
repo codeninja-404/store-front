@@ -138,9 +138,35 @@ function StorageCollection() {
                 Getting a storage quote is simple
               </h1>
               <p>{lastServicesData?.description}</p>
-              <Button asChild className="mx-auto lg:mr-auto lg:ml-0 mt-4">
+              {/* <Button asChild className="mx-auto lg:mr-auto lg:ml-0 mt-4">
                 <Link to="/contact-us">Contact Now</Link>
-              </Button>
+              </Button> */}
+              {!zipCode && (
+                <div className=" mb-8 max-w-[300px] ">
+                  {/* get pricing form */}
+                  <form
+                    onSubmit={handleSubmit(handleZipCode)}
+                    className="flex relative mt-7 "
+                  >
+                    <Input
+                      name="zipCode"
+                      type="number"
+                      className="rounded-sm !min-w-[200px]"
+                      placeholder="Zip Code"
+                      {...register("zipCode", { required: true })}
+                    />
+
+                    <Button className="absolute right-0 top-1/2 -translate-y-1/2 rounded-sm rounded-tl-none rounded-bl-none z-10">
+                      Get Pricing
+                    </Button>
+                  </form>
+                  {errors.zipCode && (
+                    <span className="text-xs font-bold text-red-500">
+                      Zip Code Required!
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
             <img
               className="lg:col-span-5 hidden lg:inline-block"
@@ -150,9 +176,9 @@ function StorageCollection() {
           </div>
         </div>
 
-        {!zipCode && (
+        {/* {!zipCode && (
           <div className="container mx-auto mb-8 !min-w-[300px] max-w-[400px] ">
-            {/* get pricing form */}
+          
             <form
               onSubmit={handleSubmit(handleZipCode)}
               className="flex relative mt-7 "
@@ -175,7 +201,7 @@ function StorageCollection() {
               </span>
             )}
           </div>
-        )}
+        )} */}
 
         <div
           ref={mainContentRef}

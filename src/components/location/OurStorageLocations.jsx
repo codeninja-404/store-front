@@ -8,7 +8,7 @@ function OurStorageLocations() {
   return (
     <section className="py-[40px] md:py-[60px] lg:py-[80px]">
       <h1 className="container text-3xl md:text-4xl lg:text-[60px] font-bold text-center mb-[60px] md:mb-[80px] lg:mb-[100px]">
-        Our Storage Locations
+        Locations We Service
       </h1>
 
       {isLoading ? (

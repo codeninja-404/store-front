@@ -56,7 +56,7 @@ function Navbar() {
     <header className="bg-white shadow-md lg:shadow-none py-2 sticky top-0 z-[9999]">
       <nav className="container flex justify-between items-center gap-4 ">
         {/* logo */}
-        <Logo />
+        <Logo top={true} />
         {/* menu */}
         <Menu activeMenu={activeMenu} setActiveMenu={setActiveMenu} />
 

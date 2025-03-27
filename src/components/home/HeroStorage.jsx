@@ -30,7 +30,7 @@ function HeroStorage() {
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
-          className=" p-10 flex flex-col md:flex-row items-center gap-4 my-transition  hover:cursor-pointer text-center md:text-left"
+          className=" bg-[#144694] p-10 flex flex-col md:flex-row items-center gap-4 my-transition hover:bg-[#144694]/80 hover:cursor-pointer text-center md:text-left"
         >
           <img
             src={customizationScalability}

@@ -13,6 +13,15 @@ function Footer() {
     isCopyrightDataLoading,
     getContactInformationData,
   } = useContext(GetApiProvider);
+  const formatPhoneNumber = (phoneNumber) => {
+    if (!phoneNumber) return "";
+
+    // Remove non-numeric characters
+    const cleaned = phoneNumber.replace(/\D/g, "");
+
+    // Format as (XXX) XXX-XXXX
+    return cleaned.replace(/(\d{3})(\d{3})(\d{4})/, "($1) $2-$3");
+  };
 
   return (
     <footer className="font-inter text-sm text-muted-foreground">
@@ -98,7 +107,7 @@ function Footer() {
           <ul className="space-y-4">
             <li>
               <NavLink
-                to="/help-center"
+                to="/about-us"
                 className={({ isActive }) =>
                   isActive ? "text-primary" : "my-transition hover:text-primary"
                 }
@@ -152,10 +161,11 @@ function Footer() {
             </li>
             <li>
               <Phone size={14} className="text-foreground" />
-              {getContactInformationData?.phone_no_first}
+              {formatPhoneNumber(getContactInformationData?.phone_no_first)}
               <br />
-              {getContactInformationData?.phone_no_second}
+              {formatPhoneNumber(getContactInformationData?.phone_no_second)}
             </li>
+
             <li>
               <Mail size={14} className="text-foreground" />
               {getContactInformationData?.email_address_first}

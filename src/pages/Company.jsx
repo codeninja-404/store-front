@@ -32,7 +32,7 @@ const intelligentSoftwareManagerData = [
         />
       </svg>
     ),
-    title: "2 million sqft of warehouse",
+    title: "Warehouse Storage",
   },
   {
     id: 2,
@@ -54,7 +54,7 @@ const intelligentSoftwareManagerData = [
         />
       </svg>
     ),
-    title: "200+ Trucks",
+    title: "Delivery/Pickup Services",
   },
   {
     id: 3,
@@ -76,7 +76,7 @@ const intelligentSoftwareManagerData = [
         />
       </svg>
     ),
-    title: "500+ Team members",
+    title: "Organized and Professional Staff",
   },
   {
     id: 4,
@@ -106,7 +106,7 @@ const intelligentSoftwareManagerData = [
         />
       </svg>
     ),
-    title: "Millions of stored belongings",
+    title: "Thousands of Stored Belongings",
   },
 ];
 function Company() {
@@ -150,7 +150,7 @@ function Company() {
           childCls="lg:col-span-2"
           isLoading={isServiceTypesDataLoading}
         >
-          <div className="mt-6 md:mt-8 lg:mt-12 flex flex-col md:flex-row md:justify-between md:items-center gap-4">
+          {/* <div className="mt-6 md:mt-8 lg:mt-12 flex flex-col md:flex-row md:justify-between md:items-center gap-4">
             <div>
               <h4 className="text-lg font-medium">
                 {getAboutUsData?.ceo_name}
@@ -164,6 +164,52 @@ function Company() {
               src={getAboutUsData?.ceo_signature}
               alt="signature"
             />
+          </div> */}
+          <div className="mt-6 md:mt-8 lg:mt-12 flex flex-col md:flex-row md:justify-between md:items-start gap-6">
+            {/* Armando Gutierrez */}
+            <div className="flex flex-col  text-center md:text-left">
+              <img
+                className="w-32 h-32 rounded-full object-cover"
+                src="/g1.png"
+                alt="Armando Gutierrez"
+              />
+              <h4 className="text-lg font-medium mt-4">Armando Gutierrez</h4>
+              <span className="text-primary">Co-Founder</span>
+              <p className="mt-2 text-sm">
+                Gutierrez is a seasoned real estate investor and developer with
+                over 20 years of experience, including developing a wide range
+                of commercial projects.
+              </p>
+              <p className="mt-2 text-sm">
+                Graduate of Harvard University, Masters, Extension School
+              </p>
+              <p className="text-sm">
+                Graduate of University of Miami, Masters in Public
+                Administration
+              </p>
+              <p className="text-sm">
+                Wharton School of Business, Executive Education Essentials of
+                Management
+              </p>
+            </div>
+
+            {/* Toby Marvel */}
+            <div className="flex flex-col  text-center md:text-left">
+              <img
+                className="w-32 h-32 rounded-full object-cover"
+                src="/g2.png"
+                alt="Toby Marvel"
+              />
+              <h4 className="text-lg font-medium mt-4">Toby Marvel</h4>
+              <span className="text-primary">Co-Founder</span>
+              <p className="mt-2 text-sm">
+                Management consultant specializing in enterprise-level financial
+                management.
+              </p>
+              <p className="mt-2 text-sm">
+                MBA - Georgetown University, Finance
+              </p>
+            </div>
           </div>
         </CommonChooseUs>
       </div>
@@ -172,8 +218,8 @@ function Company() {
         {/* top */}
         <div className="container bg-white rounded-md p-10 md:p-14 lg:p-[100px]">
           <h1 className="text-3xl md:text-4xl lg:text-[56px] lg:leading-[64px] font-bold text-center">
-            We’re on a mission to make people’s lives convenient, so they can
-            experience more of what they love.
+            Storage Room is a flexible storage solution, offering customers the
+            opportunity to make more out of their belongings
           </h1>
         </div>
         {/* bottom */}
