@@ -24,12 +24,12 @@ function HeroStorage() {
           <h3 className="font-bold text-2xl ">Sell Your Unwanted Items</h3>
         </div>
         <div
-          style={{
-            backgroundImage: `url(${heroStorageHoverBg})`,
-            backgroundRepeat: "no-repeat",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
+          // style={{
+          //   backgroundImage: `url(${heroStorageHoverBg})`,
+          //   backgroundRepeat: "no-repeat",
+          //   backgroundSize: "cover",
+          //   backgroundPosition: "center",
+          // }}
           className=" bg-[#144694] p-10 flex flex-col md:flex-row items-center gap-4 my-transition hover:bg-[#144694]/80 hover:cursor-pointer text-center md:text-left"
         >
           <img
