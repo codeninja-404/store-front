@@ -30,7 +30,9 @@ function WareHouseFee({ onComplete, stepData }) {
           <img className="w-full h-auto" src={wareHouseImg} alt="" />
           <div className="space-y-4 flex flex-col justify-center lg:mr-12">
             <h2 className="font-semibold text-2xl lg:text-3xl">
-              Warehouse Fee
+              {getStoragesWarehouseData?.fee === 0
+                ? "No Warehouse Fee"
+                : "Warehouse Fee"}
             </h2>
             <p>{getStoragesWarehouseData?.description}</p>
             <span className="mt-10 text-primary font-semibold text-xl md:text-2xl lg:text-3xl">
