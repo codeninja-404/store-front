@@ -41,7 +41,7 @@ function Home() {
       />
       {/* <ChooseUs /> */}
       <FAQs />
-      <PeopleSuperPower />
+      {/* <PeopleSuperPower /> */}
     </>
   );
 }

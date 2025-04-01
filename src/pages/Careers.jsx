@@ -15,7 +15,7 @@ function Careers() {
       <Navbar />
       <CareersHero />
       <StorageRoomSlider />
-      <PeopleSuperPower />
+      {/* <PeopleSuperPower /> */}
       {/* <CoreValues /> */}
       <Footer />
     </>

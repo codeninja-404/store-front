@@ -548,8 +548,9 @@
 // }
 
 // export default Cart;
+
 import movePackRate from "@/assets/icons/cargo.png";
-import delivery from "@/assets/icons/delivery.png";
+
 import stripe from "@/assets/icons/payment/stripe.png";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -563,6 +564,7 @@ import {
 import Footer from "@/shared/footer/Footer";
 import Navbar from "@/shared/header/Navbar";
 import * as RadioGroup from "@radix-ui/react-radio-group";
+import { PackageSearch } from "lucide-react";
 import moment from "moment";
 import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
@@ -752,7 +754,7 @@ function Cart() {
       window.location.replace(res?.payment_link);
 
       if (res?.message) {
-        navigate("/login");
+        navigate("/dashboard");
       }
     } catch (error) {
       console.error(error);
@@ -825,14 +827,22 @@ function Cart() {
               <div className="flex justify-between items-center gap-4">
                 <div className="flex items-center gap-3">
                   <div className="space-y-1">
-                    <h5 className="font-semibold text-lg">Digital Inventory</h5>
+                    <div className="flex items-center gap-3">
+                      <PackageSearch size={53} className="text-gray-700" />{" "}
+                      <div className="space-y-1">
+                        <h5 className="font-semibold text-lg">
+                          Digital Inventory
+                        </h5>
+                      </div>
+                    </div>
+                    <h5 className="font-semibold text-lg"></h5>
                     <p className="text-sm">
                       {storageCollectionData?.storageSize?.itemCount} items at
-                      $0.50 each
+                      $0.50 each (one-time fee)
                     </p>
                   </div>
                 </div>
-                <h5 className="font-semibold text-lg">
+                <h5 className="font-semibold text-lg ">
                   ${digitalInventoryCost.toFixed(2)}
                 </h5>
               </div>
@@ -1049,7 +1059,7 @@ function Cart() {
 
               <div className="p-4 md:p-6 lg:p-8">
                 <div className="flex items-center gap-4 justify-between text-lg font-semibold">
-                  <h5>Delivery Date</h5>
+                  <h5>Pickup Date</h5>
                   <span
                     onClick={() => {
                       navigate(`/storage-collection?zip=${zipCode}`, {

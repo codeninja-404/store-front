@@ -9,14 +9,28 @@ function AboutUsC() {
   // get about us data
   const { getAboutUsData, isAboutUsDataLoading, getContactInformationData } =
     useContext(GetApiProvider);
+  // const formatPhoneNumber = (phoneNumber) => {
+  //   if (!phoneNumber) return "";
+
+  //   // Remove non-numeric characters
+  //   const cleaned = phoneNumber.replace(/\D/g, "");
+
+  //   // Format as (XXX) XXX-XXXX
+  //   return cleaned.replace(/(\d{3})(\d{3})(\d{4})/, "($1) $2-$3");
+  // };
   const formatPhoneNumber = (phoneNumber) => {
     if (!phoneNumber) return "";
 
-    // Remove non-numeric characters
-    const cleaned = phoneNumber.replace(/\D/g, "");
+    // Remove non-numeric characters except the leading +1
+    const cleaned = phoneNumber.replace(/[^\d]/g, "");
 
-    // Format as (XXX) XXX-XXXX
-    return cleaned.replace(/(\d{3})(\d{3})(\d{4})/, "($1) $2-$3");
+    // Ensure the number has at least 11 digits (including the +1)
+    if (cleaned.length !== 11 || !cleaned.startsWith("1")) return phoneNumber;
+
+    // Format as +1 (XXX) XXX-XXXX
+    return `+1 (${cleaned.slice(1, 4)}) ${cleaned.slice(4, 7)}-${cleaned.slice(
+      7
+    )}`;
   };
 
   return (
