@@ -1,4 +1,4 @@
-import heroBg from "@/assets/hero-bg.png";
+import heroBg from "@/assets/hero-bg.jpeg";
 import { useLazyGetZipCodeLocationQuery } from "@/services/api/pages/zipCodeLocation";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
