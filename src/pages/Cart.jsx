@@ -561,6 +561,7 @@ import {
   useGetStoragesWarehouseQuery,
   useLazyGetPromoCodeQuery,
 } from "@/services/api/pages/storage/storagesSlice";
+import { storeAuthData } from "@/services/feature/authSlice";
 import Footer from "@/shared/footer/Footer";
 import Navbar from "@/shared/header/Navbar";
 import * as RadioGroup from "@radix-ui/react-radio-group";
@@ -570,10 +571,12 @@ import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
+import { useDispatch } from "react-redux";
 import { Navigate, useNavigate } from "react-router-dom";
 
 function Cart() {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [methods, setMethods] = useState("stripe");
   const [scheduleModal, setScheduleModal] = useState(false);
   const [discountPromoCode, setDiscountPromoCode] = useState(0);
@@ -749,10 +752,14 @@ function Cart() {
 
     try {
       const res = await makePayment(formData).unwrap();
+      const token = res?.token;
+      if (token) {
+        dispatch(storeAuthData({ token }));
+      }
 
       // Redirect to the payment link for processing
       window.location.replace(res?.payment_link);
-
+      console.log(res);
       if (res?.message) {
         navigate("/dashboard");
       }
