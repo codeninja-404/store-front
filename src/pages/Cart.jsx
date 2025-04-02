@@ -755,6 +755,7 @@ function Cart() {
       const token = res?.token;
       if (token) {
         localStorage.setItem("clutterAdminToken", token);
+        dispatch(storeAuthData({ token }));
       }
 
       // Redirect to the payment link for processing
