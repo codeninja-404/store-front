@@ -953,7 +953,10 @@ function Cart() {
                 <div className="p-4 md:p-6 lg:p-8">
                   <div className="text-lg font-semibold">
                     <h5>Contact</h5>
-                    <div className="pt-6 md:pt-8 lg:pt-10 space-y-3">
+                    <div className="pt-6 md:pt-8 lg:pt-10 space-y-3 flex flex-col">
+                      <label htmlFor="name" className="font-medium">
+                        Full Name:
+                      </label>
                       <Input
                         type="text"
                         id="name"
@@ -965,28 +968,44 @@ function Cart() {
                           Full Name is Required!
                         </span>
                       )}
+
+                      <label htmlFor="email" className="font-medium">
+                        Email Address:
+                      </label>
                       <Input
                         type="email"
                         id="email"
                         placeholder="Email Address..."
                         {...register("email", { required: true })}
                       />
+                      {errors.email && (
+                        <span className="text-xs font-bold text-red-500">
+                          Email Address is Required!
+                        </span>
+                      )}
+
                       {!token && (
                         <>
+                          <label htmlFor="password" className="font-medium">
+                            Password:
+                          </label>
                           <Input
                             type="password"
                             id="password"
-                            placeholder="********"
+                            placeholder="Create a password"
                             {...register("password", { required: true })}
                           />
                           {errors.password && (
                             <span className="text-xs font-bold text-red-500">
-                              Password is required!
+                              Password is Required!
                             </span>
                           )}
                         </>
                       )}
 
+                      <label htmlFor="phoneNumber" className="font-medium">
+                        Phone Number:
+                      </label>
                       <Input
                         type="number"
                         id="phoneNumber"
@@ -998,6 +1017,10 @@ function Cart() {
                           Phone Number is Required!
                         </span>
                       )}
+
+                      <label htmlFor="address" className="font-medium">
+                        Address:
+                      </label>
                       <Input
                         type="text"
                         id="address"
@@ -1045,7 +1068,7 @@ function Cart() {
                           <Input
                             type="password"
                             id="password"
-                            placeholder="********"
+                            placeholder="Create a password"
                             {...register("password", { required: true })}
                           />
                           {errors.password && (
