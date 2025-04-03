@@ -31,6 +31,7 @@ function RecentBookings() {
       title: "Size",
       dataIndex: "title",
       key: "size",
+      render: (_, data) => <>{`${data.height}" x ${data.width}"`}</>,
     },
     {
       title: "Status",

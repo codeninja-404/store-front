@@ -15,8 +15,8 @@ function Dashboard() {
         <StorageBookings />
 
         {/* user list popular service */}
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-5 pb-5 md:pb-0">
-          <UserList />
+        <section className="pb-5 md:pb-0">
+          {/* <UserList /> */}
 
           <Calendar />
         </section>

@@ -585,7 +585,7 @@ const TicketsPage = () => {
   return (
     <div>
       <Helmet>
-        <title>Storage Room - My Tickets</title>
+        <title>Storage Room - Help Tickets</title>
       </Helmet>
       <div className="mt-10 lg:mt-0">
         <PageTitle title="Your Tickets" />

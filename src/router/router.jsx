@@ -32,7 +32,7 @@ import ItemsPage from "@/pages/dashboard/ItemsPage";
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <ProtectedRootRouter />,
+    element: <RootLayout />,
     errorElement: <Error />,
     children: [
       { index: true, element: <Home /> },
@@ -71,10 +71,10 @@ export const router = createBrowserRouter([
     path: "/login",
     element: <Login />,
   },
-  {
-    path: "/landing",
-    element: <LandingPage />,
-  },
+  // {
+  //   path: "/landing",
+  //   element: <LandingPage />,
+  // },
   {
     path: "/signup",
     element: <SignUp />,

@@ -624,6 +624,7 @@ function Cart() {
   const { data: getPickupMethodData } = useGetPicupDeliveryInformationQuery();
   const [getPromoCodeData] = useLazyGetPromoCodeQuery();
   const { data: getWarehouseFeeData } = useGetStoragesWarehouseQuery();
+  const token = localStorage.getItem("clutterAdminToken");
 
   const zipCode = storageCollectionData?.zipCode;
   const storageSize = storageCollectionData?.storageSize?.size;
@@ -720,6 +721,9 @@ function Cart() {
     formData.append("email", email || data?.email);
     formData.append("currency", "usd");
     formData.append("status", "pending");
+    if (!token) {
+      formData.append("password", data?.password);
+    }
 
     // Payment calculations
 
@@ -967,11 +971,22 @@ function Cart() {
                         placeholder="Email Address..."
                         {...register("email", { required: true })}
                       />
-                      {errors.email && (
-                        <span className="text-xs font-bold text-red-500">
-                          Email is Required!
-                        </span>
+                      {!token && (
+                        <>
+                          <Input
+                            type="password"
+                            id="password"
+                            placeholder="********"
+                            {...register("password", { required: true })}
+                          />
+                          {errors.password && (
+                            <span className="text-xs font-bold text-red-500">
+                              Password is required!
+                            </span>
+                          )}
+                        </>
                       )}
+
                       <Input
                         type="number"
                         id="phoneNumber"
@@ -1012,10 +1027,39 @@ function Cart() {
                       Edit
                     </span>
                   </div>
-                  <ul className="mt-2 space-y-1 text-muted-foreground text-sm">
-                    <li>{address?.firstLastName}</li>
-                    <li>{address?.email}</li>
-                    <li>{address?.phone}</li>
+                  <ul className="mt-2 flex flex-col space-y-2 text-muted-foreground text-sm">
+                    <li className="flex flex-col gap-2">
+                      <span className="font-medium">Name:</span>
+                      {address?.firstLastName}
+                    </li>
+                    <li className="flex flex-col gap-2">
+                      <span className="font-medium">Email:</span>
+                      {address?.email}
+                    </li>
+                    <li className="flex flex-col gap-2">
+                      {!token && (
+                        <>
+                          <label htmlFor="password" className="font-medium">
+                            Password:
+                          </label>
+                          <Input
+                            type="password"
+                            id="password"
+                            placeholder="********"
+                            {...register("password", { required: true })}
+                          />
+                          {errors.password && (
+                            <span className="text-xs font-bold text-red-500">
+                              Password is required!
+                            </span>
+                          )}
+                        </>
+                      )}
+                    </li>
+                    <li className="flex flex-col gap-2">
+                      <span className="font-medium">Phone:</span>
+                      {address?.phone}
+                    </li>
                   </ul>
                 </div>
               )}

@@ -100,7 +100,7 @@ const DashboardLayout = () => {
       link: "/dashboard/my-booking",
     },
     {
-      label: "My Tickets",
+      label: "Help Tickets",
       icon: Star,
       link: "/dashboard/tickets",
     },

@@ -34,23 +34,23 @@ function Navbar() {
       toast.error("Logout Failed");
     }
   };
-  const handleSystemLogout = async () => {
-    console.log("hello system");
+  // const handleSystemLogout = async () => {
+  //   console.log("hello system");
 
-    // Helper function to remove a cookie by setting its expiration to the past
-    const removeCookie = (name) => {
-      document.cookie =
-        name + "=; Expires=Thu, 01 Jan 1970 00:00:01 GMT; Path=/;";
-    };
+  //   // Helper function to remove a cookie by setting its expiration to the past
+  //   const removeCookie = (name) => {
+  //     document.cookie =
+  //       name + "=; Expires=Thu, 01 Jan 1970 00:00:01 GMT; Path=/;";
+  //   };
 
-    // Remove the 'systemuserpass' cookie
-    removeCookie("systemuserpass");
+  //   // Remove the 'systemuserpass' cookie
+  //   removeCookie("systemuserpass");
 
-    // Show success toast notification
-    toast.success("System logout successful!");
+  //   // Show success toast notification
+  //   toast.success("System logout successful!");
 
-    navigate("/landing"); // Change to your landing page route
-  };
+  //   navigate("/landing"); // Change to your landing page route
+  // };
 
   return (
     <header className="bg-white shadow-md lg:shadow-none py-2 sticky top-0 z-[9999]">
@@ -85,9 +85,9 @@ function Navbar() {
               <Link to="/login">Login</Link>
             </Button>
           )}
-          <Button asChild>
+          {/* <Button asChild>
             <Link onClick={() => handleSystemLogout()}>System Logout</Link>
-          </Button>
+          </Button> */}
 
           {/* hamburger btn */}
           <button

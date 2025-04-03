@@ -44,7 +44,7 @@ function StorageBookings() {
       </section>
 
       <section className="pb-10">
-        <PageTitle title="My Tickets" />
+        <PageTitle title="Help Tickets" />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
           {/* total tickets */}
