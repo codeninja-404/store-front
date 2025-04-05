@@ -75,7 +75,7 @@ function RecentBookings() {
   return (
     <section className="bg-white  overflow-hidden rounded-lg border border-gray-200 shadow-md ">
       <h2 className="text-2xl font-bold mb-4 lg:mb-6 p-5 pb-0 pr-0">
-        Recent Orders
+        My Storage Units
       </h2>
 
       {/* CustomTable with sorted bookings data */}
