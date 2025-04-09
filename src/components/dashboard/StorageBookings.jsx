@@ -62,7 +62,7 @@ function StorageBookings() {
 
           {/* cancel tickets */}
           <div className="bg-white p-5 rounded-md shadow-md">
-            <h2 className="text-lg font-semibold">Cancel Tickets</h2>
+            <h2 className="text-lg font-semibold">Cancelled Tickets</h2>
             <p className="text-2xl font-bold text-red-500">0</p>
           </div>
         </div>
@@ -147,7 +147,7 @@ function StorageBookings() {
 
             {/* Skeleton for Canceled Orders */}
             <div className="bg-white p-5 rounded-md shadow-md">
-              <h2 className="text-lg font-semibold">Canceled Orders</h2>
+              <h2 className="text-lg font-semibold">Cancelled Orders</h2>
               <Skeleton className="h-8 w-20" />
             </div>
           </div>
@@ -171,7 +171,7 @@ function StorageBookings() {
 
             {/* cancel orders */}
             <div className="bg-white p-5 rounded-md shadow-md">
-              <h2 className="text-lg font-semibold">Canceled Orders</h2>
+              <h2 className="text-lg font-semibold">Cancelled Orders</h2>
               <p className="text-2xl font-bold text-red-500">
                 {rejectedBookingData?.length}
               </p>

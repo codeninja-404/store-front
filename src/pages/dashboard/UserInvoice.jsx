@@ -10,7 +10,12 @@ const UserInvoice = () => {
     { key: "invoice_id", title: "Invoice ID", dataIndex: "invoice_id" },
     { key: "name", title: "Name", dataIndex: "name" },
     { key: "email", title: "Email", dataIndex: "email" },
-    { key: "status", title: "Status", dataIndex: "status" },
+    {
+      key: "status",
+      title: "Status",
+      dataIndex: "status",
+      render: (text) => text.charAt(0).toUpperCase() + text.slice(1),
+    },
     {
       key: "actions",
       title: "Actions",

@@ -25,7 +25,12 @@ const MyBookingsPage = () => {
     { key: "phone", title: "Phone", dataIndex: "phone" },
     { key: "email", title: "Email", dataIndex: "email" },
     { key: "pickup_date", title: "Pickup Date", dataIndex: "pickup_date" },
-    { key: "status", title: "Status", dataIndex: "status" },
+    {
+      key: "status",
+      title: "Status",
+      dataIndex: "status",
+      render: (text) => text.charAt(0).toUpperCase() + text.slice(1),
+    },
   ];
 
   // Update filters on change
