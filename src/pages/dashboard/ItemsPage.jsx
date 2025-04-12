@@ -1,281 +1,10 @@
-// // import { Helmet } from "react-helmet-async";
-// // import PageTitle from "@/shared/PageTitle";
-// // import { useState } from "react";
-// // import { Input } from "@/components/ui/input";
-// // import { Button } from "@/components/ui/button";
-// // import { useGetProductsQuery } from "@/services/api/pages/productSlice";
-
-// // // Static data for storage items with more details
-// // const staticItems = [
-// //   {
-// //     id: 1,
-// //     name: "Rhodes Chelsea Boot in Black",
-// //     price: "$125.00",
-// //     image: "https://picsum.photos/200/200?random=1",
-// //     description:
-// //       "Classic black Chelsea boot with a sleek design, stored for seasonal use.",
-// //     colors: ["Black", "Brown", "Gray"],
-// //     quantity: 5,
-// //     location: "Shelf A-12",
-// //     category: "Footwear",
-// //     condition: "Like New",
-// //     storedSince: "2024-01-15",
-// //   },
-// //   {
-// //     id: 2,
-// //     name: "Brown Leather Boot",
-// //     price: "$150.00",
-// //     image: "https://picsum.photos/200/200?random=2",
-// //     description:
-// //       "Rugged brown leather boot with durable stitching, kept for outdoor gear.",
-// //     colors: ["Brown", "Tan", "Olive"],
-// //     quantity: 3,
-// //     location: "Box B-5",
-// //     category: "Footwear",
-// //     condition: "Light Wear",
-// //     storedSince: "2023-11-20",
-// //   },
-// //   {
-// //     id: 3,
-// //     name: "Gray Suede Boot",
-// //     price: "$130.00",
-// //     image: "https://picsum.photos/200/200?random=3",
-// //     description:
-// //       "Stylish gray suede boot with a soft finish, stored for casual wear.",
-// //     colors: ["Gray", "Navy", "Black"],
-// //     quantity: 4,
-// //     location: "Shelf C-3",
-// //     category: "Footwear",
-// //     condition: "New",
-// //     storedSince: "2024-03-10",
-// //   },
-// //   {
-// //     id: 4,
-// //     name: "Tan Desert Boot",
-// //     price: "$110.00",
-// //     image: "https://picsum.photos/200/200?random=4",
-// //     description:
-// //       "Lightweight tan desert boot with a comfortable insole, held for travel.",
-// //     colors: ["Tan", "Beige", "Sand"],
-// //     quantity: 6,
-// //     location: "Box D-8",
-// //     category: "Footwear",
-// //     condition: "Good",
-// //     storedSince: "2023-09-05",
-// //   },
-// //   {
-// //     id: 5,
-// //     name: "Black Ankle Boot",
-// //     price: "$140.00",
-// //     image: "https://picsum.photos/200/200?random=5",
-// //     description:
-// //       "Elegant black ankle boot with a modern heel, stored for formal events.",
-// //     colors: ["Black", "Dark Gray", "Charcoal"],
-// //     quantity: 2,
-// //     location: "Shelf E-1",
-// //     category: "Footwear",
-// //     condition: "Like New",
-// //     storedSince: "2024-02-25",
-// //   },
-// //   {
-// //     id: 6,
-// //     name: "Olive Green Boot",
-// //     price: "$135.00",
-// //     image: "https://picsum.photos/200/200?random=6",
-// //     description:
-// //       "Earthy olive green boot with a rugged sole, kept for outdoor use.",
-// //     colors: ["Olive", "Khaki", "Forest Green"],
-// //     quantity: 7,
-// //     location: "Box F-4",
-// //     category: "Footwear",
-// //     condition: "Moderate Wear",
-// //     storedSince: "2023-12-12",
-// //   },
-// //   {
-// //     id: 7,
-// //     name: "Navy Blue Boot",
-// //     price: "$145.00",
-// //     image: "https://picsum.photos/200/200?random=7",
-// //     description:
-// //       "Sophisticated navy blue boot with a polished finish, stored for evenings.",
-// //     colors: ["Navy", "Blue", "Indigo"],
-// //     quantity: 3,
-// //     location: "Shelf G-9",
-// //     category: "Footwear",
-// //     condition: "New",
-// //     storedSince: "2024-01-30",
-// //   },
-// // ];
-
-// // const ItemsPage = () => {
-// //   const [searchTerm, setSearchTerm] = useState("");
-// //   const [currentPage, setCurrentPage] = useState(1);
-// //   const itemsPerPage = 6;
-// //   const { data, isLoading } = useGetProductsQuery();
-
-// //   // Filter items based on search term
-// //   const filteredItems = staticItems.filter((item) =>
-// //     item.name.toLowerCase().includes(searchTerm.toLowerCase())
-// //   );
-
-// //   // Pagination logic
-// //   const indexOfLastItem = currentPage * itemsPerPage;
-// //   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-// //   const currentItems = filteredItems.slice(indexOfFirstItem, indexOfLastItem);
-// //   const totalPages = Math.ceil(filteredItems.length / itemsPerPage);
-
-// //   // Handle page change
-// //   const paginate = (pageNumber) => setCurrentPage(pageNumber);
-
-// //   // Search handler
-// //   const handleSearch = (e) => {
-// //     setSearchTerm(e.target.value);
-// //     setCurrentPage(1); // Reset to first page on search
-// //   };
-
-// //   return (
-// //     <div className=" min-h-screen">
-// //       <Helmet>
-// //         <title>Storage Room - Inventory</title>
-// //       </Helmet>
-// //       <div className="">
-// //         <PageTitle title="Storage Inventory" />
-
-// //         {/* Search Input */}
-// //         <div className="mb-8">
-// //           <Input
-// //             type="text"
-// //             placeholder="Search inventory items..."
-// //             value={searchTerm}
-// //             onChange={handleSearch}
-// //             className="w-full md:w-1/3 p-3 border border-gray-200 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200"
-// //           />
-// //         </div>
-
-// //         {/* Items Grid */}
-// //         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-// //           {currentItems.length > 0 ? (
-// //             currentItems.map((item) => (
-// //               <div
-// //                 key={item.id}
-// //                 className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100 overflow-hidden"
-// //               >
-// //                 <div className="relative">
-// //                   <img
-// //                     src={item.image}
-// //                     alt={item.name}
-// //                     className="w-full h-64 object-cover rounded-t-2xl"
-// //                   />
-// //                   <div className="absolute top-3 left-3 bg-indigo-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
-// //                     {item.category}
-// //                   </div>
-// //                 </div>
-// //                 <div className="p-5">
-// //                   <h3 className="text-xl font-semibold text-gray-800 mb-2">
-// //                     {item.name}
-// //                   </h3>
-// //                   <p className="text-gray-500 text-sm mb-4 line-clamp-2">
-// //                     {item.description}
-// //                   </p>
-
-// //                   <div className="space-y-2 mb-4">
-// //                     <div className="flex justify-between items-center">
-// //                       <span className="text-sm text-gray-600 font-medium">
-// //                         Estimated Value:
-// //                       </span>
-// //                       <span className="text-sm font-semibold text-indigo-600">
-// //                         {item.price}
-// //                       </span>
-// //                     </div>
-// //                     <div className="flex justify-between items-center">
-// //                       <span className="text-sm text-gray-600 font-medium">
-// //                         Quantity:
-// //                       </span>
-// //                       <span className="text-sm font-semibold text-gray-800">
-// //                         {item.quantity}
-// //                       </span>
-// //                     </div>
-// //                     <div className="flex justify-between items-center">
-// //                       <span className="text-sm text-gray-600 font-medium">
-// //                         Location:
-// //                       </span>
-// //                       <span className="text-sm font-semibold text-gray-800">
-// //                         {item.location}
-// //                       </span>
-// //                     </div>
-// //                     <div className="flex justify-between items-center">
-// //                       <span className="text-sm text-gray-600 font-medium">
-// //                         Condition:
-// //                       </span>
-// //                       <span className="text-sm font-semibold text-gray-800">
-// //                         {item.condition}
-// //                       </span>
-// //                     </div>
-// //                     <div className="flex justify-between items-center">
-// //                       <span className="text-sm text-gray-600 font-medium">
-// //                         Stored Since:
-// //                       </span>
-// //                       <span className="text-sm font-semibold text-gray-800">
-// //                         {item.storedSince}
-// //                       </span>
-// //                     </div>
-// //                   </div>
-
-// //                   <div className="flex flex-wrap gap-2">
-// //                     {item.colors.map((color, index) => (
-// //                       <span
-// //                         key={index}
-// //                         className="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded-full"
-// //                       >
-// //                         {color}
-// //                       </span>
-// //                     ))}
-// //                   </div>
-// //                 </div>
-// //               </div>
-// //             ))
-// //           ) : (
-// //             <p className="text-center col-span-full text-gray-500 text-lg">
-// //               No items found in storage.
-// //             </p>
-// //           )}
-// //         </div>
-
-// //         {/* Pagination */}
-// //         {totalPages > 1 && (
-// //           <div className="mt-10 flex justify-center gap-3">
-// //             {Array.from({ length: totalPages }, (_, i) => i + 1).map(
-// //               (number) => (
-// //                 <Button
-// //                   key={number}
-// //                   onClick={() => paginate(number)}
-// //                   className={
-// //                     currentPage === number
-// //                       ? "bg-indigo-600 text-white border-indigo-600"
-// //                       : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
-// //                   }
-// //                   variant="outline"
-// //                   size="sm"
-// //                 >
-// //                   {number}
-// //                 </Button>
-// //               )
-// //             )}
-// //           </div>
-// //         )}
-// //       </div>
-// //     </div>
-// //   );
-// // };
-
-// // export default ItemsPage;
-
 // import { Helmet } from "react-helmet-async";
 // import PageTitle from "@/shared/PageTitle";
 // import { useState } from "react";
 // import { Input } from "@/components/ui/input";
 // import { Button } from "@/components/ui/button";
 // import { useGetProductsQuery } from "@/services/api/pages/productSlice";
+// import { Loader2 } from "lucide-react";
 
 // const ItemsPage = () => {
 //   const [searchTerm, setSearchTerm] = useState(""); // Search term state
@@ -283,9 +12,9 @@
 //   const itemsPerPage = 6; // Define how many items per page
 
 //   const { data, isLoading, isError } = useGetProductsQuery();
-//   console.log(data);
-//   // If data is empty, display no items message
-//   const items = data && data?.data?.length > 0 ? data : []; // Fallback to empty array if no data
+
+//   // Extract data from the API response (checking data?.data to handle optional chaining)
+//   const items = data?.data || []; // Fallback to empty array if no data is found
 
 //   // Filter items based on search term
 //   const filteredItems = items.filter((item) =>
@@ -327,17 +56,22 @@
 //         </div>
 
 //         {/* Items Grid */}
-//         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-//           {isLoading ? (
-//             <p className="text-center col-span-full text-gray-500 text-lg">
-//               Loading...
-//             </p>
-//           ) : isError ? (
-//             <p className="text-center col-span-full text-gray-500 text-lg">
-//               Error loading items.
-//             </p>
-//           ) : currentItems.length > 0 ? (
-//             currentItems.map((item) => (
+
+//         {isLoading ? (
+//           <div className=" mx-auto h-[400px] w-[400px] flex justify-center items-center">
+//             <Loader2 className="animate-spin size-16 text-my-primary mx-auto " />
+//           </div>
+//         ) : isError ? (
+//           <p className="text-center col-span-full text-gray-500 text-lg">
+//             Error loading items.
+//           </p>
+//         ) : items.length === 0 ? (
+//           <p className="text-center col-span-full text-gray-500 text-lg">
+//             No products available.
+//           </p>
+//         ) : currentItems.length > 0 ? (
+//           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+//             {currentItems.map((item) => (
 //               <div
 //                 key={item.id}
 //                 className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100 overflow-hidden"
@@ -405,19 +139,24 @@
 //                   </div>
 
 //                   <div className="flex flex-wrap gap-2">
-//                     <span className="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded-full">
-//                       {item.color}
-//                     </span>
+//                     {item.color.split(",").map((color, index) => (
+//                       <span
+//                         key={index}
+//                         className="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded-full"
+//                       >
+//                         {color}
+//                       </span>
+//                     ))}
 //                   </div>
 //                 </div>
 //               </div>
-//             ))
-//           ) : (
-//             <p className="text-center col-span-full text-gray-500 text-lg">
-//               No items found in storage.
-//             </p>
-//           )}
-//         </div>
+//             ))}
+//           </div>
+//         ) : (
+//           <p className="text-center col-span-full text-gray-500 text-lg">
+//             No matching products found.
+//           </p>
+//         )}
 
 //         {/* Pagination */}
 //         {totalPages > 1 && (
@@ -447,43 +186,114 @@
 // };
 
 // export default ItemsPage;
-
 import { Helmet } from "react-helmet-async";
 import PageTitle from "@/shared/PageTitle";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useGetProductsQuery } from "@/services/api/pages/productSlice";
-import { Loader2 } from "lucide-react";
+import { Loader2, ArrowLeft, DollarSign, Package, Boxes } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Calendar } from "@/components/ui/calendar";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
 
 const ItemsPage = () => {
-  const [searchTerm, setSearchTerm] = useState(""); // Search term state
-  const [currentPage, setCurrentPage] = useState(1); // Current page state
-  const itemsPerPage = 6; // Define how many items per page
+  const [searchTerm, setSearchTerm] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const [consignDialogOpen, setConsignDialogOpen] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [selectedItem, setSelectedItem] = useState(null);
+  const [returnType, setReturnType] = useState("pickup");
+  const [consignMethod, setConsignMethod] = useState("auction");
+  const [consignPrice, setConsignPrice] = useState("");
+  const itemsPerPage = 6;
 
   const { data, isLoading, isError } = useGetProductsQuery();
+  const items = data?.data || [];
 
-  // Extract data from the API response (checking data?.data to handle optional chaining)
-  const items = data?.data || []; // Fallback to empty array if no data is found
-
-  // Filter items based on search term
   const filteredItems = items.filter((item) =>
     item.product_name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // Pagination logic
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = filteredItems.slice(indexOfFirstItem, indexOfLastItem);
   const totalPages = Math.ceil(filteredItems.length / itemsPerPage);
 
-  // Handle page change
   const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
-  // Search handler
   const handleSearch = (e) => {
     setSearchTerm(e.target.value);
-    setCurrentPage(1); // Reset to first page on search
+    setCurrentPage(1);
+  };
+
+  // Handle Return Item
+  const handleReturnItem = (item) => {
+    setSelectedItem(item);
+    setCalendarOpen(true);
+  };
+
+  // Handle Return All Items
+  const handleReturnAllItems = () => {
+    setSelectedItem(null);
+    setCalendarOpen(true);
+  };
+
+  // Handle Sell on Consign.com
+  const handleSellItem = (item) => {
+    setSelectedItem(item);
+    setConsignDialogOpen(true);
+  };
+
+  // Handle Sell All Items
+  const handleSellAllItems = () => {
+    setSelectedItem(null);
+    setConsignDialogOpen(true);
+  };
+
+  // Submit Return Request
+  const handleReturnSubmit = async () => {
+    if (!selectedDate) return;
+    const returnData = {
+      items: selectedItem ? [selectedItem] : items,
+      date: selectedDate,
+      type: returnType,
+      isFullReturn: !selectedItem,
+    };
+    try {
+      console.log("Return scheduled:", returnData);
+      setCalendarOpen(false);
+      setSelectedDate(null);
+      setReturnType("pickup");
+    } catch (error) {
+      console.error("Error scheduling return:", error);
+    }
+  };
+
+  // Submit Consignment Request
+  const handleConsignSubmit = async () => {
+    const consignData = {
+      items: selectedItem ? [selectedItem] : items,
+      method: consignMethod,
+      price: consignMethod === "price" ? consignPrice : null,
+      isFullConsignment: !selectedItem,
+    };
+    try {
+      console.log("Consignment submitted:", consignData);
+      setConsignDialogOpen(false);
+      setConsignMethod("auction");
+      setConsignPrice("");
+    } catch (error) {
+      console.error("Error submitting consignment:", error);
+    }
   };
 
   return (
@@ -494,8 +304,8 @@ const ItemsPage = () => {
       <div className="">
         <PageTitle title="Storage Inventory" />
 
-        {/* Search Input */}
-        <div className="mb-8">
+        {/* Search Input and Sell All/Return All Buttons */}
+        <div className="mb-8 flex flex-col md:flex-row gap-4 justify-between items-center">
           <Input
             type="text"
             placeholder="Search inventory items..."
@@ -503,13 +313,26 @@ const ItemsPage = () => {
             onChange={handleSearch}
             className="w-full md:w-1/3 p-3 border border-gray-200 rounded-lg shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200"
           />
+          <div className="flex gap-2">
+            <Button
+              onClick={handleReturnAllItems}
+              className="bg-blue-500 hover:bg-blue-600 text-white rounded-md shadow-md transition-all duration-200"
+            >
+              <Boxes className="mr-2 h-4 w-4" /> Return All Items
+            </Button>
+            <Button
+              onClick={handleSellAllItems}
+              className="bg-green-500 hover:bg-green-600 text-white rounded-md shadow-md transition-all duration-200"
+            >
+              <DollarSign className="mr-2 h-4 w-4" /> Sell All Items
+            </Button>
+          </div>
         </div>
 
         {/* Items Grid */}
-
         {isLoading ? (
-          <div className=" mx-auto h-[400px] w-[400px] flex justify-center items-center">
-            <Loader2 className="animate-spin size-16 text-my-primary mx-auto " />
+          <div className="mx-auto h-[400px] w-[400px] flex justify-center items-center">
+            <Loader2 className="animate-spin size-16 text-my-primary mx-auto" />
           </div>
         ) : isError ? (
           <p className="text-center col-span-full text-gray-500 text-lg">
@@ -524,7 +347,7 @@ const ItemsPage = () => {
             {currentItems.map((item) => (
               <div
                 key={item.id}
-                className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-100 overflow-hidden"
+                className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden"
               >
                 <div className="relative">
                   <img
@@ -588,7 +411,7 @@ const ItemsPage = () => {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2 mb-4">
                     {item.color.split(",").map((color, index) => (
                       <span
                         key={index}
@@ -597,6 +420,25 @@ const ItemsPage = () => {
                         {color}
                       </span>
                     ))}
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex gap-2">
+                    <Button
+                      onClick={() => handleReturnItem(item)}
+                      className="bg-blue-500 hover:bg-blue-600 text-white rounded-md shadow-md transition-all duration-200"
+                      size="sm"
+                    >
+                      <ArrowLeft className="mr-2 h-4 w-4" /> Return Item
+                    </Button>
+                    <Button
+                      onClick={() => handleSellItem(item)}
+                      className="bg-green-500 hover:bg-green-600 text-white rounded-md shadow-md transition-all duration-200"
+                      size="sm"
+                    >
+                      <DollarSign className="mr-2 h-4 w-4" /> Sell on
+                      Consign.com
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -618,8 +460,8 @@ const ItemsPage = () => {
                   onClick={() => paginate(number)}
                   className={
                     currentPage === number
-                      ? "bg-indigo-600 text-white border-indigo-600"
-                      : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
+                      ? "bg-indigo-600 text-white border-indigo-600 rounded-md shadow-md"
+                      : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100 rounded-md shadow-md"
                   }
                   variant="outline"
                   size="sm"
@@ -630,6 +472,108 @@ const ItemsPage = () => {
             )}
           </div>
         )}
+
+        {/* Calendar Modal for Returns */}
+        <Dialog open={calendarOpen} onOpenChange={setCalendarOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>
+                Schedule {selectedItem ? "Item" : "All Items"} Return
+              </DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <Calendar
+                mode="single"
+                selected={selectedDate}
+                onSelect={setSelectedDate}
+                className="rounded-md border"
+                disabled={(date) => date < new Date()}
+              />
+              <RadioGroup
+                value={returnType}
+                onValueChange={setReturnType}
+                className="flex gap-4"
+              >
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="pickup" id="pickup" />
+                  <Label htmlFor="pickup">Pickup</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="dropoff" id="dropoff" />
+                  <Label htmlFor="dropoff">Drop-off</Label>
+                </div>
+              </RadioGroup>
+            </div>
+            <DialogFooter>
+              <Button
+                onClick={() => setCalendarOpen(false)}
+                variant="outline"
+                className="rounded-md shadow-md"
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={handleReturnSubmit}
+                disabled={!selectedDate}
+                className="bg-blue-500 hover:bg-blue-600 text-white rounded-md shadow-md"
+              >
+                Schedule Return
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        {/* Consignment Dialog */}
+        <Dialog open={consignDialogOpen} onOpenChange={setConsignDialogOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>
+                Consign {selectedItem ? "Item" : "All Items"} on Consign.com
+              </DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <RadioGroup
+                value={consignMethod}
+                onValueChange={setConsignMethod}
+                className="space-y-2"
+              >
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="auction" id="auction" />
+                  <Label htmlFor="auction">Send to Auction</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <RadioGroupItem value="price" id="price" />
+                  <Label htmlFor="price">Input Specific Price</Label>
+                </div>
+              </RadioGroup>
+              {consignMethod === "price" && (
+                <Input
+                  type="number"
+                  placeholder="Enter price"
+                  value={consignPrice}
+                  onChange={(e) => setConsignPrice(e.target.value)}
+                  className="w-full rounded-md shadow-md"
+                />
+              )}
+            </div>
+            <DialogFooter>
+              <Button
+                onClick={() => setConsignDialogOpen(false)}
+                variant="outline"
+                className="rounded-md shadow-md"
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={handleConsignSubmit}
+                disabled={consignMethod === "price" && !consignPrice}
+                className="bg-green-500 hover:bg-green-600 text-white rounded-md shadow-md"
+              >
+                Submit Consignment
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );

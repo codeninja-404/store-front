@@ -10,7 +10,6 @@ function RecentBookings() {
       key: "date",
       render: (created_at) => new Date(created_at).toLocaleDateString(),
     },
-
     {
       title: "Booking ID",
       dataIndex: "order_id",
@@ -32,6 +31,16 @@ function RecentBookings() {
       dataIndex: "title",
       key: "size",
       render: (_, data) => <>{`${data.height}" x ${data.width}"`}</>,
+    },
+    {
+      title: "Monthly Fee",
+      dataIndex: "monthly_fee",
+      key: "monthlyFee",
+      render: (monthly_fee) => (
+        <span className="text-[#6226EF]  bg-[#e0d4fc] px-3 py-1 rounded-md">
+          ${monthly_fee}/month
+        </span>
+      ),
     },
     {
       title: "Status",
@@ -73,7 +82,7 @@ function RecentBookings() {
   );
 
   return (
-    <section className="bg-white  overflow-hidden rounded-lg border border-gray-200 shadow-md ">
+    <section className="bg-white overflow-hidden rounded-lg border border-gray-200 shadow-md">
       <h2 className="text-2xl font-bold mb-4 lg:mb-6 p-5 pb-0 pr-0">
         My Storage Units
       </h2>

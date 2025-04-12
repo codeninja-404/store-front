@@ -31,7 +31,7 @@ function WareHouseFee({ onComplete, stepData }) {
           <div className="space-y-4 flex flex-col justify-center lg:mr-12">
             <h2 className="font-semibold text-2xl lg:text-3xl">
               {getStoragesWarehouseData?.fee === 0
-                ? "No Warehouse Fee"
+                ? "No Warehouse Fee                  0"
                 : "Warehouse Fee"}
             </h2>
             <p>{getStoragesWarehouseData?.description}</p>
