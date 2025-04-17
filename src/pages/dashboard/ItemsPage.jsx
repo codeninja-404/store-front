@@ -204,12 +204,18 @@ import { Calendar } from "@/components/ui/calendar";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { isSameDay } from "date-fns";
+import {
+  useReturnAllItemMutation,
+  useReturnItemMutation,
+} from "@/services/api/pages/dasrboard/returnSlice";
+import toast from "react-hot-toast";
+import { useGetHolidaysQuery } from "@/services/api/pages/dasrboard/holidaySlice";
 
-const holidays = [
-  { date: "2025-04-21", title: "Eid-ul-Fitr" },
-  { date: "2025-05-01", title: "Labor Day" },
-  { date: "2025-08-15", title: "Independence Day" },
-];
+// const holidays1 = [
+//   { date: "2025-04-21", reason: "Eid-ul-Fitr" },
+//   { date: "2025-05-01", reason: "Labor Day" },
+//   { date: "2025-08-15", reason: "Independence Day" },
+// ];
 
 const ItemsPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -218,19 +224,26 @@ const ItemsPage = () => {
   const [consignDialogOpen, setConsignDialogOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedItem, setSelectedItem] = useState(null);
-  const [returnType, setReturnType] = useState("pickup");
+  const [returnType, setReturnType] = useState("Pick Up");
   const [consignMethod, setConsignMethod] = useState("auction");
   const [consignPrice, setConsignPrice] = useState("");
   const itemsPerPage = 6;
 
   const { data, isLoading, isError } = useGetProductsQuery();
+  const [makeItemReturn] = useReturnItemMutation();
+  const [makeAllItemReturn] = useReturnAllItemMutation();
   const items = data?.data || [];
 
   const filteredItems = items.filter((item) =>
     item.product_name.toLowerCase().includes(searchTerm.toLowerCase())
   );
+  const {
+    data: holidays,
+    isLoading: holidayLoading,
+    isError: holidayError,
+  } = useGetHolidaysQuery();
 
-  const holidayDates = holidays.map((holiday) => new Date(holiday.date));
+  const holidayDates = holidays?.map((holiday) => new Date(holiday.date));
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
@@ -272,18 +285,40 @@ const ItemsPage = () => {
   const handleReturnSubmit = async () => {
     if (!selectedDate) return;
     const returnData = {
-      items: selectedItem ? [selectedItem] : items,
+      items: selectedItem ? selectedItem : null,
       date: selectedDate,
       type: returnType,
       isFullReturn: !selectedItem,
     };
+
     try {
-      console.log("Return scheduled:", returnData);
+      const formData = new FormData();
+      if (selectedItem) {
+        formData.append("product_id", selectedItem.id);
+      }
+      formData.append("delivery_type", returnData.type);
+      const rawDate = new Date(returnData.date);
+      const formattedDateTime = rawDate.toISOString().split(".")[0];
+      formData.append("delivery_time", formattedDateTime);
+
+      if (selectedItem) {
+        const result = await makeItemReturn(formData).unwrap();
+        if (result.data) {
+          toast.success("Item added for Return");
+        }
+      } else {
+        const result = await makeAllItemReturn(formData).unwrap();
+        if (result.message) {
+          toast.success("All Items added for Return");
+        }
+      }
+
       setCalendarOpen(false);
       setSelectedDate(null);
-      setReturnType("pickup");
+      setReturnType("Pick Up");
     } catch (error) {
       console.error("Error scheduling return:", error);
+      toast.error("Something went wrong");
     }
   };
 
@@ -324,7 +359,7 @@ const ItemsPage = () => {
           />
           <div className="flex gap-2">
             <Button
-              onClick={handleReturnAllItems}
+              onClick={() => handleReturnAllItems()}
               className="bg-blue-500 hover:bg-blue-600 text-white rounded-md shadow-md transition-all duration-200"
             >
               <Boxes className="mr-2 h-4 w-4" /> Return All Items
@@ -339,11 +374,11 @@ const ItemsPage = () => {
         </div>
 
         {/* Items Grid */}
-        {isLoading ? (
+        {isLoading || holidayLoading ? (
           <div className="mx-auto h-[400px] w-[400px] flex justify-center items-center">
             <Loader2 className="animate-spin size-16 text-my-primary mx-auto" />
           </div>
-        ) : isError ? (
+        ) : isError || holidayError ? (
           <p className="text-center col-span-full text-gray-500 text-lg">
             Error loading items.
           </p>
@@ -366,6 +401,9 @@ const ItemsPage = () => {
                   />
                   <div className="absolute top-3 left-3 bg-indigo-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
                     {item.category}
+                  </div>
+                  <div className="absolute top-3 right-3 bg-indigo-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                    {item.status}
                   </div>
                 </div>
                 <div className="p-5">
@@ -511,15 +549,15 @@ const ItemsPage = () => {
               />
               <RadioGroup
                 value={returnType}
-                onValueChange={setReturnType}
+                onValueChange={(value) => setReturnType(value)}
                 className="flex gap-4"
               >
                 <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="pickup" id="pickup" />
+                  <RadioGroupItem value="Pick Up" id="pickup" />
                   <Label htmlFor="pickup">Pickup</Label>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="dropoff" id="dropoff" />
+                  <RadioGroupItem value="Drop Off" id="dropoff" />
                   <Label htmlFor="dropoff">Drop-off</Label>
                 </div>
               </RadioGroup>
