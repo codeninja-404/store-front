@@ -210,6 +210,10 @@ import {
 } from "@/services/api/pages/dasrboard/returnSlice";
 import toast from "react-hot-toast";
 import { useGetHolidaysQuery } from "@/services/api/pages/dasrboard/holidaySlice";
+import {
+  useCreateAllConsignItemsMutation,
+  useCreateConsignItemMutation,
+} from "@/services/api/pages/dasrboard/consignSlice";
 
 // const holidays1 = [
 //   { date: "2025-04-21", reason: "Eid-ul-Fitr" },
@@ -232,6 +236,8 @@ const ItemsPage = () => {
   const { data, isLoading, isError } = useGetProductsQuery();
   const [makeItemReturn] = useReturnItemMutation();
   const [makeAllItemReturn] = useReturnAllItemMutation();
+  const [makeItemConsign] = useCreateConsignItemMutation();
+  const [makeAllItemConsign] = useCreateAllConsignItemsMutation();
   const items = data?.data || [];
 
   const filteredItems = items.filter((item) =>
@@ -327,16 +333,35 @@ const ItemsPage = () => {
     const consignData = {
       items: selectedItem ? [selectedItem] : items,
       method: consignMethod,
-      price: consignMethod === "price" ? consignPrice : null,
+      price: consignMethod === "price" ? consignPrice : 0,
       isFullConsignment: !selectedItem,
     };
     try {
-      console.log("Consignment submitted:", consignData);
+      const formData = new FormData();
+      if (consignData.items.length === 1) {
+        formData.append("product_id", consignData.items[0].id);
+      }
+      formData.append("sell_type", consignData.method);
+      formData.append("price", consignData.price);
+
+      if (consignData.items.length === 1) {
+        const result = await makeItemConsign(formData).unwrap();
+        if (result.data) {
+          toast.success("Item added for consignment");
+        }
+      } else {
+        const result = await makeAllItemConsign(formData).unwrap();
+        if (result.message) {
+          toast.success("All Items added for consignment");
+        }
+      }
+
       setConsignDialogOpen(false);
       setConsignMethod("auction");
       setConsignPrice("");
     } catch (error) {
       console.error("Error submitting consignment:", error);
+      toast.error("Something went wrong");
     }
   };
 
