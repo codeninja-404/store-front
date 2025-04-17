@@ -192,7 +192,7 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useGetProductsQuery } from "@/services/api/pages/productSlice";
-import { Loader2, ArrowLeft, DollarSign, Package, Boxes } from "lucide-react";
+import { Loader2, ArrowLeft, DollarSign, Boxes } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -203,6 +203,13 @@ import {
 import { Calendar } from "@/components/ui/calendar";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import { isSameDay } from "date-fns";
+
+const holidays = [
+  { date: "2025-04-21", title: "Eid-ul-Fitr" },
+  { date: "2025-05-01", title: "Labor Day" },
+  { date: "2025-08-15", title: "Independence Day" },
+];
 
 const ItemsPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -222,6 +229,8 @@ const ItemsPage = () => {
   const filteredItems = items.filter((item) =>
     item.product_name.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  const holidayDates = holidays.map((holiday) => new Date(holiday.date));
 
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
@@ -487,7 +496,18 @@ const ItemsPage = () => {
                 selected={selectedDate}
                 onSelect={setSelectedDate}
                 className="rounded-md border"
-                disabled={(date) => date < new Date()}
+                disabled={(date) =>
+                  date < new Date() ||
+                  holidayDates.some((holiday) => isSameDay(date, holiday))
+                }
+                modifiers={{
+                  holiday: (date) =>
+                    holidayDates.some((holiday) => isSameDay(date, holiday)),
+                }}
+                modifiersClassNames={{
+                  holiday:
+                    "bg-red-100 text-red-600 hover:bg-red-200 cursor-not-allowed",
+                }}
               />
               <RadioGroup
                 value={returnType}
