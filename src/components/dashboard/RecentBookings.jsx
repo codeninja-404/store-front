@@ -32,16 +32,7 @@ function RecentBookings() {
       key: "size",
       render: (_, data) => <>{`${data.height}" x ${data.width}"`}</>,
     },
-    {
-      title: "Monthly Fee",
-      dataIndex: "monthly_fee",
-      key: "monthlyFee",
-      render: (monthly_fee) => (
-        <span className="text-[#6226EF]  bg-[#e0d4fc] px-3 py-1 rounded-md">
-          ${monthly_fee}/month
-        </span>
-      ),
-    },
+
     {
       title: "Status",
       dataIndex: "status",
@@ -67,6 +58,16 @@ function RecentBookings() {
           );
         }
       },
+    },
+    {
+      title: "Monthly Fee",
+      dataIndex: "monthly_fee",
+      key: "monthlyFee",
+      render: (monthly_fee) => (
+        <span className="text-[#6226EF]  bg-[#e0d4fc] px-3 py-1 rounded-md">
+          ${monthly_fee}/month
+        </span>
+      ),
     },
   ];
 
