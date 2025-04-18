@@ -4,12 +4,28 @@ import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
 import { useNavigate } from "react-router-dom";
 import "./calendar.css";
+import { useGetHolidaysQuery } from "@/services/api/pages/dasrboard/holidaySlice";
+// import { isSameDay } from "date-fns";
 
 function SelectDate({ onComplete, initialData, stepData }) {
   const navigate = useNavigate();
   const [selectedDate, setSelectedDate] = useState(
     initialData.date || new Date()
   );
+
+  const { data: holidays, isLoading: holidayLoading } = useGetHolidaysQuery();
+
+  const parsedHolidays = holidays?.map((h) => new Date(h.date));
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  function isSameDay(d1, d2) {
+    return (
+      d1.getFullYear() === d2.getFullYear() &&
+      d1.getMonth() === d2.getMonth() &&
+      d1.getDate() === d2.getDate()
+    );
+  }
 
   // Handle the date change and update the state
   const handleDateChange = (date) => {
@@ -32,11 +48,19 @@ function SelectDate({ onComplete, initialData, stepData }) {
     navigate("/cart");
   };
 
+  console.log(stepData.deliveryMethod.method === "You will deliver");
+
+  if (holidayLoading) {
+    return "Loading...";
+  }
+
   return (
     <section>
       <div className="max-w-[726px]">
         <h1 className="font-bold text-3xl md:text-4xl lg:text-[56px] lg:leading-[68px] mb-4 md:mb-5">
-          When do you want us to pick up your items?
+          {stepData.deliveryMethod.method === "You will deliver"
+            ? "Schedule a Time to Drop-off Your Items"
+            : "When do you want us to pick up your items?"}
         </h1>
         <p>
           Availability fills up fast; secure your spot now. You can reschedule
@@ -50,8 +74,18 @@ function SelectDate({ onComplete, initialData, stepData }) {
             onChange={handleDateChange}
             value={selectedDate}
             className="!w-full lg:min-h-[400px] !border-0 rounded-md bg-white py-5"
-            prev2Label={false}
-            next2Label={false}
+            prev2Label={null}
+            next2Label={null}
+            tileDisabled={({ date }) =>
+              date < today ||
+              parsedHolidays.some((holiday) => isSameDay(date, holiday))
+            }
+            tileClassName={({ date }) => {
+              if (parsedHolidays.some((holiday) => isSameDay(date, holiday))) {
+                return "!bg-red-100 !text-red-600 hover:!bg-red-200 !cursor-not-allowed";
+              }
+              return null;
+            }}
           />
         </div>
 

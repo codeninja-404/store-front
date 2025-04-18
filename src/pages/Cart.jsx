@@ -196,6 +196,9 @@ function Cart() {
     formData.append("discount_amount", promoDiscount.toFixed(2));
     formData.append("Delivery_charge", pickupFeeAmount.toFixed(2));
 
+    console.log(finalPaymentAmount);
+    console.log(totalBeforePromo);
+
     // Add digital inventory cost as a separate field
     formData.append("digital_inventory_cost", digitalInventoryCost.toFixed(2));
     formData.append(

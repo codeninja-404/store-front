@@ -214,6 +214,7 @@ import {
   useCreateAllConsignItemsMutation,
   useCreateConsignItemMutation,
 } from "@/services/api/pages/dasrboard/consignSlice";
+import ItemDeliveryModal from "./ItemDeliveryModal";
 
 // const holidays1 = [
 //   { date: "2025-04-21", reason: "Eid-ul-Fitr" },
@@ -231,6 +232,7 @@ const ItemsPage = () => {
   const [returnType, setReturnType] = useState("Pick Up");
   const [consignMethod, setConsignMethod] = useState("auction");
   const [consignPrice, setConsignPrice] = useState("");
+  const [isOpen, setIsOpen] = useState(false);
   const itemsPerPage = 6;
 
   const { data, isLoading, isError } = useGetProductsQuery();
@@ -285,6 +287,18 @@ const ItemsPage = () => {
   const handleSellAllItems = () => {
     setSelectedItem(null);
     setConsignDialogOpen(true);
+  };
+
+  const handleDeliveryItem = () => {
+    if (selectedDate === null) {
+      toast.error("Please select Date");
+      return setReturnType("Pick Up");
+    }
+
+    setCalendarOpen(false);
+    setSelectedDate(null);
+    setReturnType("Pick Up");
+    setIsOpen(true);
   };
 
   // Submit Return Request
@@ -581,9 +595,12 @@ const ItemsPage = () => {
                   <RadioGroupItem value="Pick Up" id="pickup" />
                   <Label htmlFor="pickup">Pickup</Label>
                 </div>
-                <div className="flex items-center space-x-2">
+                <div
+                  onClick={() => handleDeliveryItem()}
+                  className="flex items-center space-x-2"
+                >
                   <RadioGroupItem value="Drop Off" id="dropoff" />
-                  <Label htmlFor="dropoff">Drop-off</Label>
+                  <Label htmlFor="dropoff">Delivery</Label>
                 </div>
               </RadioGroup>
             </div>
@@ -605,6 +622,14 @@ const ItemsPage = () => {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
+        {isOpen && (
+          <ItemDeliveryModal
+            data={selectedItem}
+            isOpen={isOpen}
+            setIsOpen={setIsOpen}
+          />
+        )}
 
         {/* Consignment Dialog */}
         <Dialog open={consignDialogOpen} onOpenChange={setConsignDialogOpen}>
