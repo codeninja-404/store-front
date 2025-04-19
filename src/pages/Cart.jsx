@@ -196,6 +196,9 @@ function Cart() {
     formData.append("discount_amount", promoDiscount.toFixed(2));
     formData.append("Delivery_charge", pickupFeeAmount.toFixed(2));
 
+    console.log(finalPaymentAmount);
+    console.log(totalBeforePromo);
+
     // Add digital inventory cost as a separate field
     formData.append("digital_inventory_cost", digitalInventoryCost.toFixed(2));
     formData.append(
@@ -368,7 +371,12 @@ function Cart() {
             {/* Final amount with all discounts applied */}
             <div className="flex justify-between items-center font-bold text-xl pt-2 border-t border-gray-300">
               <span>Total</span>
-              <span>${finalTotal.toFixed(2)}</span>
+              <div className="flex flex-col items-end gap-y-1">
+                <span>${finalTotal.toFixed(2)}</span>
+                <span className=" text-xs text-foreground/70">
+                  (${storageSize?.price.toFixed(2)}/Mo)
+                </span>
+              </div>
             </div>
           </div>
 

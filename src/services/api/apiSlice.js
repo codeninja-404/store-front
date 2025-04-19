@@ -6,6 +6,6 @@ export const apiSlice = createApi({
     baseUrl: "https://api.storageroom.ai/api",
   }),
   keepUnusedDataFor: 60, // Keep unused data for 60 seconds
-  tagTypes: ["BOOKINGS"],
+  tagTypes: ["BOOKINGS", "RETURN_ITEMS", "HOLIDAYS"],
   endpoints: () => ({}),
 });

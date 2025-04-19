@@ -1,7 +1,6 @@
 import ProtectedRouter from "@/layout/ProtectedRouter";
 import RootLayout from "@/layout/RootLayout";
 import AboutUs from "@/pages/AboutUs";
-import Blog from "@/pages/Blog";
 import BlogDetails from "@/pages/BlogDetails";
 import Careers from "@/pages/Careers";
 import Cart from "@/pages/Cart";
@@ -19,7 +18,6 @@ import HelpCenter from "@/pages/HelpCenter";
 import HelpCenterSingle from "@/pages/HelpCenterSingle";
 import HelpSmartCenter from "@/pages/HelpSmartCenter";
 import Home from "@/pages/Home";
-import LandingPage from "@/pages/LandingPage";
 import Location from "@/pages/Location";
 import Login from "@/pages/Login";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
@@ -27,7 +25,6 @@ import Service from "@/pages/Service";
 import SignUp from "@/pages/SignUp";
 import StorageCollection from "@/pages/StorageCollection";
 import { createBrowserRouter } from "react-router-dom";
-import ProtectedRootRouter from "../layout/ProtectedRootRouter";
 import ItemsPage from "@/pages/dashboard/ItemsPage";
 export const router = createBrowserRouter([
   {
