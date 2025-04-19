@@ -10,7 +10,7 @@ const returnSlice = apiSlice.injectEndpoints({
         headers: {
           Authorization: `Bearer ${getCluttersAdminToken()}`,
         },
-        body: data, // Pass query parameters
+        body: data,
       }),
       transformResponse: (response) => response,
       providesTags: ["RETURN_ITEMS"],
@@ -33,10 +33,21 @@ const returnSlice = apiSlice.injectEndpoints({
         headers: {
           Authorization: `Bearer ${getCluttersAdminToken()}`,
         },
-        body: data, // Pass query parameters
+        body: data,
       }),
       transformResponse: (response) => response,
       providesTags: ["RETURN_ITEMS"],
+    }),
+    pay: build.mutation({
+      query: (data) => ({
+        url: `pay`,
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${getCluttersAdminToken()}`,
+        },
+        body: data,
+      }),
+      transformResponse: (response) => response,
     }),
   }),
 });
@@ -45,4 +56,5 @@ export const {
   useReturnItemMutation,
   useReturnAllItemMutation,
   useReturnItemsQuery,
+  usePayMutation,
 } = returnSlice;

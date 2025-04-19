@@ -4,7 +4,7 @@ import { useContext, useState } from "react";
 
 function TermLength({ onComplete, initialData }) {
   const [selectedTerm, setSelectedTerm] = useState(
-    initialData.termLength || null
+    initialData?.termLength || null
   );
 
   // handle selection

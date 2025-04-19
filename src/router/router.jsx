@@ -26,6 +26,7 @@ import SignUp from "@/pages/SignUp";
 import StorageCollection from "@/pages/StorageCollection";
 import { createBrowserRouter } from "react-router-dom";
 import ItemsPage from "@/pages/dashboard/ItemsPage";
+import ReturnCart from "@/pages/ReturnCart";
 export const router = createBrowserRouter([
   {
     path: "/",
@@ -60,6 +61,7 @@ export const router = createBrowserRouter([
   // { path: "/blog", element: <Blog /> },
   { path: "/blog/:id", element: <BlogDetails /> },
   { path: "/cart", element: <Cart /> },
+  { path: "/return-cart", element: <ReturnCart /> },
   { path: "/storage-collection", element: <StorageCollection /> },
   { path: "/company", element: <Company /> },
   { path: "/careers", element: <Careers /> },

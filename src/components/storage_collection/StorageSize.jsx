@@ -4,10 +4,10 @@ import { GetApiProvider } from "@/context/ApiProvider";
 import { useContext, useState } from "react";
 
 function StorageSize({ onComplete, initialData }) {
-  const [selectedSize, setSelectedSize] = useState(initialData.size || null);
+  const [selectedSize, setSelectedSize] = useState(initialData?.size || null);
   const [digitalInventory, setDigitalInventory] = useState(
-    initialData.digitalInventory !== undefined
-      ? initialData.digitalInventory
+    initialData?.digitalInventory !== undefined
+      ? initialData?.digitalInventory
       : true
   );
   const [itemCount, setItemCount] = useState(1);
