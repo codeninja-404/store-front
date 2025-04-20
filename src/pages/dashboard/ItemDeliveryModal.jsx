@@ -90,126 +90,127 @@ function ItemDeliveryModal({
               : "Delivery Details for Single Item"}
           </DialogTitle>
         </DialogHeader>
-
-        <div className="grid gap-6 py-4">
-          {/* Item Information (for single item) */}
-          {!isFullReturn && data && (
-            <div className="flex items-center gap-4 border-b pb-4">
-              <div className="w-20 h-20 bg-gray-100 rounded-md overflow-hidden">
-                <img
-                  src={data.img_url}
-                  alt={data.product_name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="space-y-1">
-                <h3 className="font-bold text-lg">{data.product_name}</h3>
-                <p className="text-sm text-muted-foreground">
-                  {data.category} • {data.condition}
-                </p>
-                <p className="text-sm font-semibold">
-                  Estimated Value: ${data.estimate_value}
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* Full Return Summary */}
-          {isFullReturn && (
-            <div className="border-b pb-4">
-              <h3 className="font-bold text-lg">Full Return</h3>
-              <p className="text-sm text-muted-foreground">
-                All stored items will be delivered to you.
-              </p>
-            </div>
-          )}
-
-          {/* Delivery Details */}
-          <div className="space-y-4">
-            {/* Currency */}
-            <div>
-              <Label htmlFor="currency">Currency</Label>
-              <Select value={currency} onValueChange={setCurrency}>
-                <SelectTrigger id="currency">
-                  <SelectValue placeholder="Select currency" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="USD">USD</SelectItem>
-                  <SelectItem value="EUR">EUR</SelectItem>
-                  <SelectItem value="GBP">GBP</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* Delivery Date */}
-            <div>
-              <Label htmlFor="deliveryDate">Delivery Date</Label>
-              <Input
-                id="deliveryDate"
-                type="date"
-                value={deliveryDate}
-                onChange={(e) => setDeliveryDate(e.target.value)}
-                min={new Date().toISOString().split("T")[0]}
-              />
-            </div>
-
-            {/* Address */}
-            <div>
-              <Label htmlFor="address">Delivery Address</Label>
-              <Input
-                id="address"
-                type="text"
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-                placeholder="Enter delivery address"
-              />
-            </div>
-
-            {/* Phone */}
-            <div>
-              <Label htmlFor="phone">Phone Number</Label>
-              <Input
-                id="phone"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="Enter phone number"
-              />
-            </div>
-
-            {/* Item Details (for single item) */}
+        <div className="max-h-[75vh] overflow-y-auto px-2">
+          <div className="grid gap-6 py-4">
+            {/* Item Information (for single item) */}
             {!isFullReturn && data && (
-              <>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="quantity">Quantity</Label>
-                    <Input id="quantity" value={data.quantity} readOnly />
-                  </div>
-                  <div>
-                    <Label htmlFor="storedSince">Stored Since</Label>
-                    <Input
-                      id="storedSince"
-                      value={new Date(data.stored_since).toLocaleDateString()}
-                      readOnly
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <Label htmlFor="location">Storage Location</Label>
-                  <Input id="location" value={data.location} readOnly />
-                </div>
-
-                <div>
-                  <Label htmlFor="description">Description</Label>
-                  <div
-                    id="description"
-                    className="p-2 border rounded-md text-sm min-h-[80px] bg-gray-50"
-                    dangerouslySetInnerHTML={{ __html: data.description }}
+              <div className="flex items-center gap-4 border-b pb-4">
+                <div className="w-20 h-20 bg-gray-100 rounded-md overflow-hidden">
+                  <img
+                    src={data.img_url}
+                    alt={data.product_name}
+                    className="w-full h-full object-cover"
                   />
                 </div>
-              </>
+                <div className="space-y-1">
+                  <h3 className="font-bold text-lg">{data.product_name}</h3>
+                  <p className="text-sm text-muted-foreground">
+                    {data.category} • {data.condition}
+                  </p>
+                  <p className="text-sm font-semibold">
+                    Estimated Value: ${data.estimate_value}
+                  </p>
+                </div>
+              </div>
             )}
+
+            {/* Full Return Summary */}
+            {isFullReturn && (
+              <div className="border-b pb-4">
+                <h3 className="font-bold text-lg">Full Return</h3>
+                <p className="text-sm text-muted-foreground">
+                  All stored items will be delivered to you.
+                </p>
+              </div>
+            )}
+
+            {/* Delivery Details */}
+            <div className="space-y-4">
+              {/* Currency */}
+              <div>
+                <Label htmlFor="currency">Currency</Label>
+                <Select value={currency} onValueChange={setCurrency}>
+                  <SelectTrigger id="currency">
+                    <SelectValue placeholder="Select currency" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="USD">USD</SelectItem>
+                    <SelectItem value="EUR">EUR</SelectItem>
+                    <SelectItem value="GBP">GBP</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Delivery Date */}
+              <div>
+                <Label htmlFor="deliveryDate">Delivery Date</Label>
+                <Input
+                  id="deliveryDate"
+                  type="date"
+                  value={deliveryDate}
+                  onChange={(e) => setDeliveryDate(e.target.value)}
+                  min={new Date().toISOString().split("T")[0]}
+                />
+              </div>
+
+              {/* Address */}
+              <div>
+                <Label htmlFor="address">Delivery Address</Label>
+                <Input
+                  id="address"
+                  type="text"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder="Enter delivery address"
+                />
+              </div>
+
+              {/* Phone */}
+              <div>
+                <Label htmlFor="phone">Phone Number</Label>
+                <Input
+                  id="phone"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="Enter phone number"
+                />
+              </div>
+
+              {/* Item Details (for single item) */}
+              {!isFullReturn && data && (
+                <>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="quantity">Quantity</Label>
+                      <Input id="quantity" value={data.quantity} readOnly />
+                    </div>
+                    <div>
+                      <Label htmlFor="storedSince">Stored Since</Label>
+                      <Input
+                        id="storedSince"
+                        value={new Date(data.stored_since).toLocaleDateString()}
+                        readOnly
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="location">Storage Location</Label>
+                    <Input id="location" value={data.location} readOnly />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="description">Description</Label>
+                    <div
+                      id="description"
+                      className="p-2 border rounded-md text-sm min-h-[80px] bg-gray-50"
+                      dangerouslySetInnerHTML={{ __html: data.description }}
+                    />
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
 
