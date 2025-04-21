@@ -8,7 +8,20 @@ import { useContext } from "react";
 function FindUs() {
   const { lastServicesData, getContactInformationData } =
     useContext(GetApiProvider);
+  const formatPhoneNumber = (phoneNumber) => {
+    if (!phoneNumber) return "";
 
+    // Remove non-numeric characters except the leading +1
+    const cleaned = phoneNumber.replace(/[^\d]/g, "");
+
+    // Ensure the number has at least 11 digits (including the +1)
+    if (cleaned.length !== 11 || !cleaned.startsWith("1")) return phoneNumber;
+
+    // Format as +1 (XXX) XXX-XXXX
+    return `+1 (${cleaned.slice(1, 4)}) ${cleaned.slice(4, 7)}-${cleaned.slice(
+      7
+    )}`;
+  };
   return (
     <section className="mt-[40px] md:mt-[60px] lg:mt-[80px] bg-[#F2F9FF] lg:bg-transparent">
       <div className="grid grid-cols-1 lg:grid-cols-2 container">
@@ -33,7 +46,7 @@ function FindUs() {
                   Call Center
                 </h3>
                 <h5 className="text-sm text-secondary-foreground font-medium">
-                  {getContactInformationData?.phone_no_first}
+                  {formatPhoneNumber(getContactInformationData?.phone_no_first)}
                 </h5>
               </div>
             </div>

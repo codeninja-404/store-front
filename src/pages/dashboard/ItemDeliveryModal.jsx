@@ -27,7 +27,6 @@ function ItemDeliveryModal({
   isFullReturn,
   selectedDate,
 }) {
-  const [currency, setCurrency] = useState("USD");
   const [deliveryDate, setDeliveryDate] = useState(
     selectedDate ? new Date(selectedDate).toISOString().split("T")[0] : ""
   );
@@ -36,7 +35,7 @@ function ItemDeliveryModal({
   const navigate = useNavigate();
 
   const handleSubmit = async () => {
-    if (!currency || !deliveryDate || !address || !phone) {
+    if (!deliveryDate || !address || !phone) {
       toast.error("Please fill all required fields");
       return;
     }
@@ -48,9 +47,9 @@ function ItemDeliveryModal({
       // Store data for ReturnCart page
       const cartData = {
         selectDate: deliveryDate,
-        deliveryMethod: { method: "Clutter will pickup" },
+        deliveryMethod: { method: "Storage Room will pickup" },
         amount: totalAmount.toFixed(2),
-        currency: currency,
+        currency: "USD",
         deliveryCharge: deliveryCharge.toFixed(2),
         isFullReturn: isFullReturn,
         itemData: isFullReturn ? null : data,
@@ -61,7 +60,7 @@ function ItemDeliveryModal({
 
       // Notify parent component
       onConfirm({
-        currency,
+        currency: "USD",
         amount: totalAmount.toFixed(2),
         delivery_date: deliveryDate,
         isFullReturn,
@@ -126,21 +125,6 @@ function ItemDeliveryModal({
 
             {/* Delivery Details */}
             <div className="space-y-4">
-              {/* Currency */}
-              <div>
-                <Label htmlFor="currency">Currency</Label>
-                <Select value={currency} onValueChange={setCurrency}>
-                  <SelectTrigger id="currency">
-                    <SelectValue placeholder="Select currency" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="USD">USD</SelectItem>
-                    <SelectItem value="EUR">EUR</SelectItem>
-                    <SelectItem value="GBP">GBP</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
               {/* Delivery Date */}
               <div>
                 <Label htmlFor="deliveryDate">Delivery Date</Label>
